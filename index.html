@@ -763,8 +763,8 @@
       const boyutEkSinif = aktifYaziKademe > 0 ? "buyutuldu" : "";
 
       const afisBaslik = (raporObj && raporObj.konu)
-        ? raporObj.konu.replace(/\*/g, "").trim()
-        : "ONS ALTIN RAPORU";
+        ? raporObj.konu.replace(/\*/g, "").replace(/^(XAUUSD|ONS(\s*ALTIN)?)\s*\|\s*/i, "").trim()
+        : "DURUM BEKLENİYOR";
       const raporSaatMetin = (raporObj && raporObj.zaman)
         ? `🕒 Rapor Saati: ${htmlGuvenliYap(raporObj.zaman)}`
         : "🕒 Rapor bekleniyor...";
