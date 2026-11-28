@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
   <meta name="theme-color" content="#f1f5f9" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,53 +16,28 @@
       background-color: #f1f5f9;
       color: #0f172a;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 9px 10px 78px 10px;
+      padding: 9px 10px 84px 10px;
       user-select: none;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Bölüm Ayırıcı Etiketler */
-    .bolum-ayirici {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 5px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: #334155;
-      letter-spacing: 0.5px;
-      margin: 12px 2px 6px 2px;
-      padding-top: 8px;
-      border-top: 1.5px solid #cbd5e1;
-    }
-    .bolum-ayirici.ilk-bolum {
-      margin-top: 2px;
-      padding-top: 0;
-      border-top: none;
-    }
-    .bolum-baslik-metin {
-      text-transform: uppercase;
-    }
-    .bolum-zaman-etiket {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #64748b;
-      letter-spacing: 0.1px;
-      text-transform: none;
+    #icerikAlani {
+      max-width: 560px;
+      margin: 0 auto;
     }
 
     .nakit-serit {
       background: #ffffff;
       border: 1px dashed #cbd5e1;
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       margin-bottom: 8px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: #64748b;
     }
 
-    /* Kartlar */
+    /* ONS Ana Kartı */
     .kart {
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
@@ -76,7 +51,7 @@
       background: #f8fafc;
       border-color: #cbd5e1;
       border-left: 5px solid #0284c7;
-      padding: 8px 12px;
+      padding: 8.5px 12px;
       margin-bottom: 7px;
     }
     .kart-re {
@@ -120,20 +95,26 @@
       color: #0f172a;
     }
     .kart-sabit .sembol-baslik {
-      font-size: 17.5px;
+      font-size: 18px;
       color: #0f172a;
     }
     .ons-fiyat-metin {
-      font-size: 16.5px;
+      font-size: 16.8px;
       font-weight: 900;
       color: #0369a1;
+    }
+    .ust-sag-grup {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      flex-shrink: 0;
     }
     .kart-zaman-etiket {
       font-size: 11.5px;
       font-weight: 700;
       color: #64748b;
       white-space: nowrap;
-      margin-left: auto;
     }
 
     /* 3'lü Kompakt Yön & Güç Rozetleri: [K] [%Güç] [60dk] */
@@ -170,11 +151,8 @@
       background-color: rgba(156, 163, 175, 0.15);
       border: 1px solid rgba(107, 114, 128, 0.28);
     }
-    body.koyu-tema .rozet-yesil, [data-theme="dark"] .rozet-yesil { color: #4ade80; }
-    body.koyu-tema .rozet-kirmizi, [data-theme="dark"] .rozet-kirmizi { color: #f87171; }
-    body.koyu-tema .rozet-gri, [data-theme="dark"] .rozet-gri { color: #9ca3af; }
 
-    /* Günlük Değişim Alt Satırı + Sağ Zikzak Harita Butonu */
+    /* Günlük Değişim Alt Satırı + Sağ Zikzak ve Aa Butonu */
     .gunluk-degisim-satir {
       margin-top: 4px;
       font-size: 14px;
@@ -183,10 +161,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding-right: 0.6ch;
-    }
-    .kart-sabit .gunluk-degisim-satir {
-      font-size: 13.5px;
     }
     .gunluk-degisim-sol {
       min-width: 0;
@@ -197,6 +171,30 @@
     }
     .gunluk-degisim-oran {
       font-weight: 800;
+    }
+    .kart-aksiyon-grup {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .kart-aa-btn {
+      background: #ffffff;
+      color: #0369a1;
+      border: 1.2px solid #7dd3fc;
+      border-radius: 7px;
+      padding: 3px 7.5px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.15;
+      min-width: 34px;
+      text-align: center;
+    }
+    .kart-aa-btn.buyutuldu {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #075985;
     }
     .zikzak-harita-btn {
       display: inline-flex;
@@ -223,19 +221,20 @@
     }
 
     /* ======================================================================
-       KART ALTI GÖMÜLÜ HARİTA: BİRLEŞİK YAPI, OB & POZİSYON HARİTASI (15dk+60dk)
+       KART ALTI GÖMÜLÜ HARİTA: YAKIN PLAN (15dk+60dk+1G) + 3 AYLIK KONUM
        ====================================================================== */
     .gomulu-harita-kutu {
       width: 100%;
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-radius: 14px;
-      padding: 9px 11px 8px 11px;
+      padding: 8px 9px 7px 9px;
       margin-top: 2px;
+      margin-bottom: 10px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.07);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .gomulu-harita-kutu.gizli {
       display: none;
@@ -245,40 +244,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      padding: 0 2px;
     }
     .harita-modal-baslik {
       font-size: 13.8px;
       font-weight: 900;
       color: #0f172a;
-      line-height: 1.25;
+      line-height: 1.22;
       min-width: 0;
-    }
-    .harita-lejant {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 4px 8px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 10.8px;
-      font-weight: 800;
-      line-height: 1.25;
-    }
-    .harita-lejant-sabit {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #334155;
-    }
-    .harita-lejant-acik {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #475569;
-    }
-    .harita-lejant-re {
-      background: #eef2ff;
-      border: 1px solid #c7d2fe;
-      color: #334155;
     }
     .harita-svg-kutu {
       width: 100%;
@@ -290,16 +263,100 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: calc(100dvh - 250px);
-      min-height: 225px;
     }
-    .harita-alt-not {
-      font-size: 10.5px;
-      font-style: italic;
+    .harita-mini-bolum {
+      width: 100%;
+      background: #f8fafc;
+      border: 1.2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 5px 7px 3px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .harita-mini-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 0 2px;
+    }
+    .harita-mini-baslik {
+      font-size: 11.2px;
+      font-weight: 800;
+      color: #334155;
+      letter-spacing: 0.15px;
+    }
+    .harita-mini-konum {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0369a1;
+      white-space: nowrap;
+    }
+    .harita-mini-svg-kutu {
+      width: 100%;
+      overflow: hidden;
+    }
+    .harita-mini-svg-kutu svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .harita-mini-bilgi {
+      font-size: 11px;
+      font-weight: 700;
       color: #64748b;
       text-align: center;
+      padding: 8px 4px;
+    }
+    .harita-alt-not {
+      font-size: 10.6px;
+      font-weight: 700;
+      color: #64748b;
+      text-align: left;
       line-height: 1.25;
-      padding: 0 2px;
+      padding: 1px 2px 0 2px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* ======================================================================
+       ÖN SAYFA ALTINDA DOĞRUDAN AÇIK ONS ALTIN & GÜMÜŞ ÖZET KUTUSU
+       ====================================================================== */
+    .ons-on-ozet-kapsul {
+      margin-top: 4px;
+      margin-bottom: 8px;
+      user-select: text;
+    }
+    .ons-on-ozet-kapsul.gizli {
+      display: none;
+    }
+    .ons-on-ozet-baslik {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      color: #075985;
+      background: #e0f2fe;
+      border-left: 4px solid #0284c7;
+      padding: 6.5px 10px;
+      border-radius: 7px;
+      margin-bottom: 7px;
+      letter-spacing: 0.25px;
+    }
+    .ons-on-ozet-sure {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0369a1;
+      white-space: nowrap;
+    }
+    .ons-on-ozet-liste .ozet-madde {
+      font-size: 14.5px;
+      line-height: 1.48;
+      padding: 9.5px 11.5px;
+      margin-bottom: 7px;
+      border-radius: 10px;
     }
 
     .kz-dev {
@@ -332,7 +389,7 @@
     }
     .kart-sabit .ic-dalga-satir {
       margin-top: 3px;
-      font-size: 14.5px;
+      font-size: 14.6px;
     }
     .alt-bilgi-satir {
       margin-top: 4px;
@@ -342,8 +399,37 @@
       line-height: 1.3;
     }
 
+    /* Ön Sayfa 2 Kademeli Büyütme (Aa+ ve Aa++) */
+    body.ons-kademe-1 .sembol-baslik,
+    body.ons-kademe-1 .kart-sabit .sembol-baslik { font-size: 20.5px; }
+    body.ons-kademe-1 .ons-fiyat-metin { font-size: 19px; }
+    body.ons-kademe-1 .yon-rozet { font-size: 13px; padding: 2.5px 8px; }
+    body.ons-kademe-1 .gunluk-degisim-satir { font-size: 15.8px; }
+    body.ons-kademe-1 .ic-dalga-satir,
+    body.ons-kademe-1 .kart-sabit .ic-dalga-satir { font-size: 16.6px; }
+    body.ons-kademe-1 .alt-bilgi-satir { font-size: 15px; }
+    body.ons-kademe-1 .harita-modal-baslik { font-size: 15.4px; }
+    body.ons-kademe-1 .harita-mini-baslik,
+    body.ons-kademe-1 .harita-mini-konum { font-size: 12.4px; }
+    body.ons-kademe-1 .ons-on-ozet-baslik { font-size: 14.5px; }
+    body.ons-kademe-1 .ons-on-ozet-liste .ozet-madde { font-size: 16.5px; line-height: 1.54; }
+
+    body.ons-kademe-2 .sembol-baslik,
+    body.ons-kademe-2 .kart-sabit .sembol-baslik { font-size: 22.8px; }
+    body.ons-kademe-2 .ons-fiyat-metin { font-size: 21px; }
+    body.ons-kademe-2 .yon-rozet { font-size: 14.2px; padding: 3px 9px; }
+    body.ons-kademe-2 .gunluk-degisim-satir { font-size: 17.4px; }
+    body.ons-kademe-2 .ic-dalga-satir,
+    body.ons-kademe-2 .kart-sabit .ic-dalga-satir { font-size: 18.4px; }
+    body.ons-kademe-2 .alt-bilgi-satir { font-size: 16.6px; }
+    body.ons-kademe-2 .harita-modal-baslik { font-size: 16.8px; }
+    body.ons-kademe-2 .harita-mini-baslik,
+    body.ons-kademe-2 .harita-mini-konum { font-size: 13.5px; }
+    body.ons-kademe-2 .ons-on-ozet-baslik { font-size: 16px; }
+    body.ons-kademe-2 .ons-on-ozet-liste .ozet-madde { font-size: 18.5px; line-height: 1.58; }
+
     /* ======================================================================
-       ALTTAN YUKARI KAYDIRMALI HABER ÖZETİ ÇEKMECESİ
+       ALTTAN YUKARI KAYDIRMALI KÜRESEL & TR GÜNDEM ÇEKMECESİ
        ====================================================================== */
     .ozet-alt-bar {
       position: fixed;
@@ -371,17 +457,19 @@
     }
     .ozet-alt-satir {
       width: 100%;
+      max-width: 560px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      font-size: 13.8px;
       font-weight: 800;
       color: #0f172a;
     }
     .ozet-alt-ipucu {
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 800;
       color: #0284c7;
+      white-space: nowrap;
     }
 
     .ozet-arka-perde {
@@ -436,7 +524,7 @@
       gap: 8px;
     }
     .ozet-ana-baslik {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 900;
       color: #0f172a;
       white-space: nowrap;
@@ -474,7 +562,6 @@
       color: #b91c1c;
     }
 
-    /* Çekmece Gövdesi ve 3 Kademeli Yazı Boyutu Sınıfları */
     .ozet-icerik-alani {
       flex: 1;
       overflow-y: auto;
@@ -497,7 +584,6 @@
       line-height: 1.65;
     }
 
-    /* Bölüm Başlıkları ve Madde Kartları */
     .ozet-bolum-baslik {
       font-size: 1.02em;
       font-weight: 900;
@@ -563,26 +649,43 @@
     <div id="onsKartAlani">
       <div class="nakit-serit">⏳ ONS Altın verisi yükleniyor...</div>
     </div>
+
+    <!-- GÖMÜLÜ ÇİFT HARİTA: YAKIN PLAN + ALTTA 3 AYLIK KONUM -->
     <div id="gomuluHaritaKutu" class="gomulu-harita-kutu gizli">
       <div class="harita-modal-ust">
-        <div id="haritaBaslik" class="harita-modal-baslik">ONS — Birleşik Yapı &amp; OB Haritası (15dk + 60dk)</div>
+        <div id="haritaBaslik" class="harita-modal-baslik">ONS — Yapı & OB Haritası (15dk + 60dk)</div>
       </div>
-      <div id="haritaLejant" class="harita-lejant harita-lejant-sabit"></div>
       <div id="haritaSvgAlani" class="harita-svg-kutu"></div>
+      <div id="haritaMiniBolum" class="harita-mini-bolum">
+        <div class="harita-mini-ust">
+          <span id="haritaMiniBaslik" class="harita-mini-baslik">3 Aylık Konum (60dk)</span>
+          <span id="haritaMiniKonum" class="harita-mini-konum"></span>
+        </div>
+        <div id="haritaMiniSvgAlani" class="harita-mini-svg-kutu"></div>
+      </div>
       <div id="haritaAltNot" class="harita-alt-not"></div>
+    </div>
+
+    <!-- ÖN SAYFADA ÇEKMECE AÇMADAN GÖRÜNEN ONS ALTIN & GÜMÜŞ ÖZETİ -->
+    <div id="onSayfaOnsOzet" class="ons-on-ozet-kapsul gizli">
+      <div class="ons-on-ozet-baslik">
+        <span>🪙 ONS ALTIN & GÜMÜŞ ÖZETİ</span>
+        <span id="onSayfaOnsSure" class="ons-on-ozet-sure"></span>
+      </div>
+      <div id="onSayfaOnsListe" class="ons-on-ozet-liste"></div>
     </div>
   </div>
 
-  <!-- SABİT ALT TUTAMAÇ BARI -->
+  <!-- SABİT ALT TUTAMAÇ BARI (KÜRESEL & TR GÜNDEMİ) -->
   <div id="ozetAltBar" class="ozet-alt-bar" onclick="altBarTiklandi(event)">
     <div class="cekmece-tutamac"></div>
     <div class="ozet-alt-satir">
-      <span id="ozetAltEtiket">📄 Haber Özeti</span>
-      <span class="ozet-alt-ipucu">⌃ Yukarı Kaydır</span>
+      <span id="ozetAltEtiket">🌍 Küresel & TR Gündemi</span>
+      <span class="ozet-alt-ipucu">⌃ Tüm Özeti Aç</span>
     </div>
   </div>
 
-  <!-- KARARTMA PERDESİ VE HABER ÖZETİ OKUMA ÇEKMECESİ -->
+  <!-- KARARTMA PERDESİ VE KÜRESEL / TR HABER ÖZETİ ÇEKMECESİ -->
   <div id="ozetPerde" class="ozet-arka-perde" onclick="ozetCekmeceKapat(event)"></div>
   <div id="ozetCekmece" class="ozet-cekmece" onclick="event.stopPropagation()">
     <div id="ozetCekmeceUst" class="ozet-cekmece-ust">
@@ -590,7 +693,7 @@
         <div class="cekmece-tutamac"></div>
       </div>
       <div class="ozet-baslik-satir">
-        <div id="cekmeceAnaBaslik" class="ozet-ana-baslik">📰 Haber Özeti</div>
+        <div id="cekmeceAnaBaslik" class="ozet-ana-baslik">🌍 ONS, Küresel & TR Özeti</div>
         <div class="ozet-buton-grup">
           <button id="ozetBoyutBtn" class="ozet-btn ozet-btn-boyut" onclick="ozetYaziBoyutuDegistir(event)">Aa</button>
           <button class="ozet-btn ozet-btn-kapat" onclick="ozetCekmeceKapat(event)">✕ Kapat</button>
@@ -607,7 +710,7 @@
     const YENILEME_SANIYE = 120;
     const ZIKZAK_PENCERE_MUM = 90;
     const ZIKZAK_MAKS_NOKTA = 12;
-    // İleride kardeşin için ayrı bir pozisyon belgesi bağlanırsa buraya örn. "kardes" yazılması yeterlidir
+    // Ana kullanıcının pozisyonları okunmaz; ileride ayrı profil bağlanırsa buraya kod yazılır
     const PROFIL_KODU = "";
 
     const YAZI_KADEMELERI = [
@@ -616,11 +719,17 @@
       { sinif: "boyut-cok-buyuk", etiket: "Aa++" }
     ];
 
+    const ON_SAYFA_KADEMELERI = [
+      { sinif: "",             etiket: "Aa" },
+      { sinif: "ons-kademe-1", etiket: "Aa+" },
+      { sinif: "ons-kademe-2", etiket: "Aa++" }
+    ];
+
     let sonOzetCekimMs = 0;
     let ozetYukleniyor = false;
     let aktifYaziKademe = 0;
+    let aktifOnSayfaKademe = 0;
     let sonCekilenPaket = null;
-    // Grafik, ONS kutusunun altında varsayılan olarak AÇIK gelir; zikzak butonuyla kapatılıp açılabilir
     let haritaAcik = true;
     let aktifOnsKartKaydi = null;
 
@@ -645,15 +754,52 @@
       } catch (_) {}
     }
 
-    (function kayitliYaziBoyutunuYukle() {
+    function onSayfaBoyutButonSenkronla() {
+      const etiket = ON_SAYFA_KADEMELERI[aktifOnSayfaKademe].etiket;
+      document.querySelectorAll(".kart-aa-btn").forEach(btn => {
+        btn.textContent = etiket;
+        if (aktifOnSayfaKademe > 0) btn.classList.add("buyutuldu");
+        else btn.classList.remove("buyutuldu");
+      });
+    }
+
+    function onSayfaBoyutunuUygula(kademe) {
+      const gecerli = (kademe >= 0 && kademe < ON_SAYFA_KADEMELERI.length) ? kademe : 0;
+      aktifOnSayfaKademe = gecerli;
+      ON_SAYFA_KADEMELERI.forEach(k => {
+        if (k.sinif) document.body.classList.remove(k.sinif);
+      });
+      if (ON_SAYFA_KADEMELERI[gecerli].sinif) {
+        document.body.classList.add(ON_SAYFA_KADEMELERI[gecerli].sinif);
+      }
+      onSayfaBoyutButonSenkronla();
+    }
+
+    function onSayfaBoyutuDegistir(ev) {
+      if (ev) ev.stopPropagation();
+      const yeni = (aktifOnSayfaKademe + 1) % ON_SAYFA_KADEMELERI.length;
+      onSayfaBoyutunuUygula(yeni);
+      try {
+        localStorage.setItem("ONS_ONSAYFA_KADEME", String(yeni));
+      } catch (_) {}
+      if (aktifOnsKartKaydi && haritaAcik) {
+        haritaIceriginiCiz(aktifOnsKartKaydi);
+      }
+    }
+
+    (function kayitliBoyutlariYukle() {
       try {
         const kayitli = parseInt(localStorage.getItem("OZET_YAZI_KADEME") || "0", 10);
         if (!isNaN(kayitli)) yaziBoyutunuUygula(kayitli);
       } catch (_) {}
+      try {
+        const kOn = parseInt(localStorage.getItem("ONS_ONSAYFA_KADEME") || "0", 10);
+        if (!isNaN(kOn)) onSayfaBoyutunuUygula(kOn);
+      } catch (_) {}
     })();
 
     // =========================================================================
-    // ZAMAN AYRIŞTIRICI VE "50 sn önce / 2 dk önce / 1 saat önce" HESAPLAYICI
+    // ZAMAN AYRIŞTIRICI VE CANLI SÜRE HESAPLAYICI
     // =========================================================================
     function zamanMsCoz(hamZaman) {
       if (hamZaman === null || hamZaman === undefined || hamZaman === "") return null;
@@ -668,7 +814,6 @@
         return n > 1e11 ? n : n * 1000;
       }
 
-      // Format 1: "23.11.2026 17:58" veya "23.11.2026 17:58:10"
       const mTr = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
       if (mTr) {
         const gun = mTr[1].padStart(2, "0");
@@ -681,7 +826,6 @@
         if (!isNaN(ms)) return ms;
       }
 
-      // Format 2: "2026-11-23 17:58:10"
       const mIso = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
       if (mIso) {
         const yil = mIso[1];
@@ -694,7 +838,6 @@
         if (!isNaN(ms)) return ms;
       }
 
-      // Format 3: Sadece "22:20" veya "22:20:15"
       const mSaat = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
       if (mSaat) {
         const simdi = new Date();
@@ -742,17 +885,23 @@
 
     function altBarEtiketiniGuncelle() {
       const altEtiketEl = document.getElementById("ozetAltEtiket");
-      if (!altEtiketEl) return;
+      const onSureEl = document.getElementById("onSayfaOnsSure");
       if (sonCekilenPaket && sonCekilenPaket.zaman) {
         const sure = gecenSureMetni(sonCekilenPaket.zaman);
-        altEtiketEl.textContent = sure ? `📄 Haber Özeti (${sure})` : "📄 Haber Özeti";
+        if (altEtiketEl) {
+          altEtiketEl.textContent = sure ? `🌍 Küresel & TR Gündemi (${sure})` : "🌍 Küresel & TR Gündemi";
+        }
+        if (onSureEl) {
+          onSureEl.textContent = sure || "";
+        }
       } else {
-        altEtiketEl.textContent = "📄 Haber Özeti";
+        if (altEtiketEl) altEtiketEl.textContent = "🌍 Küresel & TR Gündemi";
+        if (onSureEl) onSureEl.textContent = "";
       }
     }
 
     // =========================================================================
-    // ROZET ([K] [15dk] [U]) VE KART BİÇİMLENDİRME YARDIMCILARI
+    // ROZET VE ONS KART BİÇİMLENDİRİCİLERİ
     // =========================================================================
     function ucluEmojiDizisiniCoz(dizgi) {
       if (!dizgi) return null;
@@ -767,7 +916,6 @@
     function ucluRozetHtmlUret(kayit) {
       const ucluYedek = ucluEmojiDizisiniCoz(kayit.ucSimge || kayit.yonSimgeleri || "");
 
-      // 1) [K] - Kısa / İç Dalga (8. sütun)
       const icMetin = String(kayit.icDalga || "");
       let renkK = "rozet-gri";
       if (icMetin) {
@@ -777,7 +925,6 @@
         renkK = ucluYedek[0];
       }
 
-      // 2) [%Güç] - Orta / 15dk Ana SMC Yönü (5. sütun rengi + 7. sütun Güç Skoru)
       const anaMetin = String(kayit.anaYon || "");
       let renk15 = "rozet-gri";
       if (anaMetin) {
@@ -794,12 +941,9 @@
         etiket15 = `%${puan}`;
       } else if (gucHam) {
         const mGuc = String(gucHam).match(/%?\s*(\d{1,3})/);
-        if (mGuc) {
-          etiket15 = `%${mGuc[1]}`;
-        }
+        if (mGuc) etiket15 = `%${mGuc[1]}`;
       }
 
-      // 3) [60dk] - Uzun / 60dk Üst Yapı (4. sütun)
       const ustMetin = String(kayit.ustYapi || kayit.tf2Ozet || kayit.ustYon || "");
       let renk60 = "rozet-gri";
       if (ustMetin) {
@@ -812,7 +956,7 @@
       return `
         <span class="yon-rozet-grup">
           <span class="yon-rozet ${renkK}">K</span>
-          <span class="yon-rozet ${renk15}" title="15dk Ana SMC Yönü &amp; Güç Skoru">${htmlGuvenliYap(etiket15)}</span>
+          <span class="yon-rozet ${renk15}" title="15dk Ana SMC Yönü & Güç Skoru">${htmlGuvenliYap(etiket15)}</span>
           <span class="yon-rozet ${renk60}">60dk</span>
         </span>
       `;
@@ -827,15 +971,22 @@
         solIcerik = `<span class="gunluk-degisim-etiket">Günlük Değişim:</span> <span class="gunluk-degisim-oran ${renk}">% ${htmlGuvenliYap(oran)}</span>`;
       }
       const aktifSinif = haritaAcik ? " aktif" : "";
-      const zikzakBtn = `
-        <button id="zikzakToggleBtn" type="button" class="zikzak-harita-btn${aktifSinif}" onclick="gomuluHaritaDegistir(event)" title="Grafiği Aç / Kapat" aria-expanded="${haritaAcik}" aria-label="Yapı ve OB Haritasını Aç veya Kapat">
-          <svg viewBox="0 0 28 16" width="24" height="14" fill="none" aria-hidden="true">
-            <polyline points="2,12.5 8.5,5.5 14.5,10.5 23,3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
-            <circle cx="23" cy="3.5" r="2.3" fill="currentColor"></circle>
-          </svg>
-        </button>
+      const aaEtiket = ON_SAYFA_KADEMELERI[aktifOnSayfaKademe].etiket;
+      const aaSinif = aktifOnSayfaKademe > 0 ? " buyutuldu" : "";
+      return `
+        <div class="gunluk-degisim-satir">
+          <div class="gunluk-degisim-sol">${solIcerik}</div>
+          <div class="kart-aksiyon-grup">
+            <button type="button" class="kart-aa-btn${aaSinif}" onclick="onSayfaBoyutuDegistir(event)" aria-label="Yazı ve Grafik Boyutu">${aaEtiket}</button>
+            <button id="zikzakToggleBtn" type="button" class="zikzak-harita-btn${aktifSinif}" onclick="gomuluHaritaDegistir(event)" title="Grafiği Aç / Kapat" aria-expanded="${haritaAcik}" aria-label="Yapı ve OB Haritasını Aç veya Kapat">
+              <svg viewBox="0 0 28 16" width="24" height="14" fill="none" aria-hidden="true">
+                <polyline points="2,12.5 8.5,5.5 14.5,10.5 23,3.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+                <circle cx="23" cy="3.5" r="2.3" fill="currentColor"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
       `;
-      return `<div class="gunluk-degisim-satir"><div class="gunluk-degisim-sol">${solIcerik}</div>${zikzakBtn}</div>`;
     }
 
     function onsDolarFiyatAyikla(fiyatStr) {
@@ -852,14 +1003,6 @@
       const tamSayi = Math.round(sayi);
       const binlik = String(tamSayi).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
       return `$${binlik}`;
-    }
-
-    function kisaAdTemizle(etiket) {
-      let s = String(etiket || "").split("[")[0].trim();
-      if (/BİST30\s*V\.|XU030D1!/i.test(s)) return "BİST30 V.";
-      if (/BIST\s*30/i.test(s)) return "BİST30 V.";
-      if (/Ons\s*Altın|ONS\s*ALTIN|^ONS$/i.test(s)) return "ONS";
-      return s;
     }
 
     function icDalgaRenkSinifi(icDalgaStr) {
@@ -959,10 +1102,10 @@
 
     function htmlGuvenliYap(metin) {
       return String(metin || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """);
     }
 
     function gomuluHaritaGorunumUygula() {
@@ -1000,15 +1143,12 @@
         const tumGostergeler = veri.anaGostergeler || [];
         const onsGosterge = tumGostergeler.find(g => /ONS|XAUUSD/i.test(String(g.etiket || ""))) || null;
 
-        // Ana kullanıcının pozisyonları (veri.pozisyonlar) PROFIL_KODU boşken kesinlikle okunmaz.
-        // İleride kardeşin için ozelOnsPoz dönerse veya ayrı PROFIL_KODU tanımlanırsa tek kart olarak pozisyon moduna geçer.
         let ozelOnsPoz = veri.ozelOnsPoz || null;
         if (!ozelOnsPoz && PROFIL_KODU && Array.isArray(veri.pozisyonlar)) {
           ozelOnsPoz = veri.pozisyonlar.find(p => /ONS|XAUUSD/i.test(String(p.etiket || ""))) || null;
         }
 
         if (ozelOnsPoz) {
-          // ONS'ta özel pozisyon veya RE nöbeti varsa düz ONS kartı gizlenir, doğrudan pozisyon kartı gösterilir
           const birlesikPoz = Object.assign({}, onsGosterge || {}, ozelOnsPoz);
           if (!birlesikPoz.ustYapi && onsGosterge && onsGosterge.ustYapi) birlesikPoz.ustYapi = onsGosterge.ustYapi;
           if (!birlesikPoz.guc && onsGosterge && onsGosterge.guc) birlesikPoz.guc = onsGosterge.guc;
@@ -1017,6 +1157,12 @@
           if ((!birlesikPoz.zikzak15 || birlesikPoz.zikzak15.length === 0) && onsGosterge && onsGosterge.zikzak15) {
             birlesikPoz.zikzak15 = onsGosterge.zikzak15;
             birlesikPoz.zikzakBaslangicSn = onsGosterge.zikzakBaslangicSn;
+          }
+          if ((!birlesikPoz.zikzak3Ay || birlesikPoz.zikzak3Ay.length === 0) && onsGosterge && onsGosterge.zikzak3Ay) {
+            birlesikPoz.zikzak3Ay = onsGosterge.zikzak3Ay;
+            birlesikPoz.ucAyZirve = onsGosterge.ucAyZirve;
+            birlesikPoz.ucAyDip   = onsGosterge.ucAyDip;
+            birlesikPoz.obDogum   = onsGosterge.obDogum;
           }
 
           const isRe = reKaydiMi(birlesikPoz);
@@ -1068,7 +1214,7 @@
                   ${onsFiyatEk ? `<span class="ons-fiyat-metin">${onsFiyatEk}</span>` : ""}
                   ${rozetHtml}
                 </div>
-                <div style="display:inline-flex;align-items:center;gap:8px;margin-left:auto;">
+                <div class="ust-sag-grup">
                   ${kartZamanHtml}
                   ${kzObj.html}
                 </div>
@@ -1087,7 +1233,6 @@
             veri: birlesikPoz
           };
         } else if (onsGosterge) {
-          // Pozisyon yokken başlık olmadan doğrudan ONS kartı ve altında açık grafik gösterilir
           const onsFiyatEk = onsDolarFiyatAyikla(onsGosterge.fiyat);
           const rozetHtml = ucluRozetHtmlUret(onsGosterge);
           const degisimHtml = gunlukDegisimHtmlUret(onsGosterge.fiyat);
@@ -1130,7 +1275,7 @@
           aktifOnsKartKaydi = null;
         }
 
-        if (aktifOnsKartKaydi) {
+        if (aktifOnsKartKaydi && haritaAcik) {
           haritaIceriginiCiz(aktifOnsKartKaydi);
         }
         gomuluHaritaGorunumUygula();
@@ -1143,7 +1288,7 @@
     }
 
     // =========================================================================
-    // BİRLEŞİK YAPI, OB & POZİSYON HARİTASI (15dk + 60dk, MAKS 12 ZİKZAK)
+    // ÇİFT HARİTA MOTORU: YAKIN PLAN (15dk+60dk+1G) + 3 AYLIK KONUM (OB DOĞUMLU)
     // =========================================================================
     function sayiCozHarita(deger) {
       if (deger === null || deger === undefined || deger === "") return null;
@@ -1162,9 +1307,7 @@
     function haritaFiyatFormatla(n, aralik) {
       if (n === null || n === undefined || isNaN(n)) return "-";
       if (n >= 1000) {
-        if (aralik !== undefined && aralik < 15) {
-          return n.toFixed(1);
-        }
+        if (aralik !== undefined && aralik < 15) return n.toFixed(1);
         return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
       }
       if (n >= 100) {
@@ -1201,18 +1344,28 @@
       return liste;
     }
 
-    function ob60DuvarlariniCoz(ustMetin, guncelFiyat) {
+    function ob60DuvarlariniCoz(ustMetin, guncelFiyat, destekMetin, direncMetin) {
       const sonuc = { d60: null, r60: null };
-      if (!ustMetin) return sonuc;
-      const s = String(ustMetin);
-      const mD = s.match(/(?:^|[\s|])D\s*:\s*([\d.,]+)/i);
-      const mR = s.match(/(?:^|[\s|0-9])R\s*:\s*([\d.,]+)/i);
+      const s = String(ustMetin || "");
+      const mD = s.match(/(?:^|[\s|])D\s*:\s*([\d.,]+)(\s*\[1G\])?/i);
+      const mR = s.match(/(?:^|[\s|0-9\]])R\s*:\s*([\d.,]+)(\s*\[1G\])?/i);
       if (mD) {
         const df = sayiCozHarita(mD[1]);
         if (df) {
           sonuc.d60 = {
             fiyat: df,
-            uzaklikPct: guncelFiyat > 0 ? (Math.abs(df - guncelFiyat) / guncelFiyat) * 100 : null
+            uzaklikPct: guncelFiyat > 0 ? (Math.abs(df - guncelFiyat) / guncelFiyat) * 100 : null,
+            sonKaleMi: Boolean(mD[2])
+          };
+        }
+      } else if (destekMetin) {
+        const mD1g = String(destekMetin).match(/1G\s*:\s*([\d.,]+)/i);
+        const df = mD1g ? sayiCozHarita(mD1g[1]) : null;
+        if (df) {
+          sonuc.d60 = {
+            fiyat: df,
+            uzaklikPct: guncelFiyat > 0 ? (Math.abs(df - guncelFiyat) / guncelFiyat) * 100 : null,
+            sonKaleMi: true
           };
         }
       }
@@ -1221,7 +1374,18 @@
         if (rf) {
           sonuc.r60 = {
             fiyat: rf,
-            uzaklikPct: guncelFiyat > 0 ? (Math.abs(rf - guncelFiyat) / guncelFiyat) * 100 : null
+            uzaklikPct: guncelFiyat > 0 ? (Math.abs(rf - guncelFiyat) / guncelFiyat) * 100 : null,
+            sonKaleMi: Boolean(mR[2])
+          };
+        }
+      } else if (direncMetin) {
+        const mR1g = String(direncMetin).match(/1G\s*:\s*([\d.,]+)/i);
+        const rf = mR1g ? sayiCozHarita(mR1g[1]) : null;
+        if (rf) {
+          sonuc.r60 = {
+            fiyat: rf,
+            uzaklikPct: guncelFiyat > 0 ? (Math.abs(rf - guncelFiyat) / guncelFiyat) * 100 : null,
+            sonKaleMi: true
           };
         }
       }
@@ -1234,7 +1398,6 @@
       const nobetci = String(kayit.nobetci || "");
       const birlesik = `${etiket} ${nobetci}`;
 
-      // Sadece gerçek açık pozisyonlarda Giriş, SL ve TP gösterilir; RE nöbetlerinde SL/TP gösterilmez
       if (kategori === "acik") {
         const mG = etiket.match(/G:([\d.,]+)/i);
         const mSL = etiket.match(/SL:([\d.,]+)/i);
@@ -1243,21 +1406,13 @@
         const slVal = mSL ? sayiCozHarita(mSL[1]) : null;
         const tpVal = mTP ? sayiCozHarita(mTP[1]) : null;
 
-        if (slVal) {
-          bayraklar.push({ tip: "SL", onEk: "SL: ", fiyat: slVal, yaziRenk: "#b91c1c", bgRenk: "#fef2f2", kenarRenk: "#fca5a5", cizgiRenk: "#b91c1c", kesikli: true });
-        }
-        if (girisVal) {
-          bayraklar.push({ tip: "GIRIS", onEk: "Giriş: ", fiyat: girisVal, yaziRenk: "#92400e", bgRenk: "#fffbeb", kenarRenk: "#fcd34d", cizgiRenk: "#d97706", kesikli: true });
-        }
-        if (tpVal) {
-          bayraklar.push({ tip: "TP", onEk: "TP: ", fiyat: tpVal, yaziRenk: "#166534", bgRenk: "#dcfce7", kenarRenk: "#86efac", cizgiRenk: "#15803d", kesikli: true });
-        }
+        if (slVal) bayraklar.push({ tip: "SL", onEk: "SL: ", fiyat: slVal, yaziRenk: "#b91c1c", bgRenk: "#fef2f2", kenarRenk: "#fca5a5", cizgiRenk: "#b91c1c", kesikli: true });
+        if (girisVal) bayraklar.push({ tip: "GIRIS", onEk: "Giriş: ", fiyat: girisVal, yaziRenk: "#92400e", bgRenk: "#fffbeb", kenarRenk: "#fcd34d", cizgiRenk: "#d97706", kesikli: true });
+        if (tpVal) bayraklar.push({ tip: "TP", onEk: "TP: ", fiyat: tpVal, yaziRenk: "#166534", bgRenk: "#dcfce7", kenarRenk: "#86efac", cizgiRenk: "#15803d", kesikli: true });
       } else if (kategori === "re") {
         const mRE = birlesik.match(/RE:([\d.,]+)/i);
         const reVal = mRE ? sayiCozHarita(mRE[1]) : null;
-        if (reVal) {
-          bayraklar.push({ tip: "RE", onEk: "RE: ", fiyat: reVal, yaziRenk: "#3730a3", bgRenk: "#eef2ff", kenarRenk: "#a5b4fc", cizgiRenk: "#4f46e5", kesikli: true });
-        }
+        if (reVal) bayraklar.push({ tip: "RE", onEk: "RE: ", fiyat: reVal, yaziRenk: "#3730a3", bgRenk: "#eef2ff", kenarRenk: "#a5b4fc", cizgiRenk: "#4f46e5", kesikli: true });
       }
 
       if (guncelFiyat > 0) {
@@ -1266,7 +1421,6 @@
       return bayraklar;
     }
 
-    // Ham 15dk mum dizisinden son ZIKZAK_PENCERE_MUM (90) barı tarayıp en fazla ZIKZAK_MAKS_NOKTA (12) zikzak çıkarır
     function mumdanZikzakCikar(bars, pencereMum, maksNokta) {
       if (!Array.isArray(bars) || bars.length === 0) return null;
       const altDizi = bars.length > pencereMum ? bars.slice(-pencereMum) : bars.slice();
@@ -1300,29 +1454,20 @@
             if (h > sonH) { sonH = h; sonHI = i; }
             if (l < sonL) { sonL = l; sonLI = i; }
             if (sonL > 0 && ((sonH - sonL) / sonL) * 100 >= esik) {
-              if (sonHI > sonLI) {
-                pivotlar.push({ i: sonLI, t: temiz[sonLI].t, p: sonL });
-                trend = 1;
-              } else {
-                pivotlar.push({ i: sonHI, t: temiz[sonHI].t, p: sonH });
-                trend = -1;
-              }
+              if (sonHI > sonLI) { pivotlar.push({ i: sonLI, t: temiz[sonLI].t, p: sonL }); trend = 1; }
+              else { pivotlar.push({ i: sonHI, t: temiz[sonHI].t, p: sonH }); trend = -1; }
             }
           } else if (trend === 1) {
-            if (h >= sonH) {
-              sonH = h; sonHI = i;
-            } else if (sonH > 0 && ((sonH - l) / sonH) * 100 >= esik) {
+            if (h >= sonH) { sonH = h; sonHI = i; }
+            else if (sonH > 0 && ((sonH - l) / sonH) * 100 >= esik) {
               pivotlar.push({ i: sonHI, t: temiz[sonHI].t, p: sonH });
-              sonL = l; sonLI = i;
-              trend = -1;
+              sonL = l; sonLI = i; trend = -1;
             }
           } else if (trend === -1) {
-            if (l <= sonL) {
-              sonL = l; sonLI = i;
-            } else if (sonL > 0 && ((h - sonL) / sonL) * 100 >= esik) {
+            if (l <= sonL) { sonL = l; sonLI = i; }
+            else if (sonL > 0 && ((h - sonL) / sonL) * 100 >= esik) {
               pivotlar.push({ i: sonLI, t: temiz[sonLI].t, p: sonL });
-              sonH = h; sonHI = i;
-              trend = 1;
+              sonH = h; sonHI = i; trend = 1;
             }
           }
         }
@@ -1347,9 +1492,7 @@
         if (pivotlar.length <= maksNokta) break;
       }
 
-      if (enIyi.length > maksNokta) {
-        enIyi = enIyi.slice(-maksNokta);
-      }
+      if (enIyi.length > maksNokta) enIyi = enIyi.slice(-maksNokta);
       return {
         noktalar: enIyi.map(x => ({ t: x.t, p: x.p })),
         baslangicSn: enIyi[0].t || 0,
@@ -1359,14 +1502,12 @@
     }
 
     function kayittanZikzakHazirla(kayit, guncelFiyat, gunlukPct) {
-      // 1) Ham 15dk mumları geldiyse (son 90 mum -> maks 12 zikzak)
       const hamMumlar = kayit.mumlar15 || kayit.bars15;
       if (Array.isArray(hamMumlar) && hamMumlar.length >= 2) {
         const cikarilan = mumdanZikzakCikar(hamMumlar, ZIKZAK_PENCERE_MUM, ZIKZAK_MAKS_NOKTA);
         if (cikarilan && cikarilan.noktalar.length >= 2) return cikarilan;
       }
 
-      // 2) doGet'ten hazır zikzak dizisi geldiyse (maks 12 nokta sınırını uygula)
       const hazirDizi = kayit.zikzak15 || kayit.zikzak;
       if (Array.isArray(hazirDizi) && hazirDizi.length >= 2) {
         let cozulen = hazirDizi.map(el => {
@@ -1377,12 +1518,8 @@
         }).filter(x => x && !isNaN(x.p) && x.p > 0);
 
         if (cozulen.length >= 2) {
-          if (cozulen.length > ZIKZAK_MAKS_NOKTA) {
-            cozulen = cozulen.slice(-ZIKZAK_MAKS_NOKTA);
-          }
-          if (guncelFiyat > 0) {
-            cozulen[cozulen.length - 1].p = guncelFiyat;
-          }
+          if (cozulen.length > ZIKZAK_MAKS_NOKTA) cozulen = cozulen.slice(-ZIKZAK_MAKS_NOKTA);
+          if (guncelFiyat > 0) cozulen[cozulen.length - 1].p = guncelFiyat;
           let basSn = cozulen[0].t || 0;
           if (!basSn && (kayit.zikzakBaslangicSn || kayit.zikzakBaslangic)) {
             const ms = zamanMsCoz(kayit.zikzakBaslangicSn || kayit.zikzakBaslangic);
@@ -1393,7 +1530,6 @@
         }
       }
 
-      // 3) doGet henüz güncellenmediyse günlük değişim ve iç dalgadan sembolik gün içi eğri üret
       if (guncelFiyat > 0) {
         const pct = (!isNaN(gunlukPct) && gunlukPct !== null) ? gunlukPct : 0;
         const dunKapanis = Math.abs(1 + pct / 100) > 0.01 ? (guncelFiyat / (1 + pct / 100)) : guncelFiyat;
@@ -1406,11 +1542,7 @@
         else if (icShort) araNokta = Math.max(dunKapanis, guncelFiyat) + fark * 0.25;
 
         return {
-          noktalar: [
-            { t: 0, p: dunKapanis },
-            { t: 0, p: araNokta },
-            { t: 0, p: guncelFiyat }
-          ],
+          noktalar: [{ t: 0, p: dunKapanis }, { t: 0, p: araNokta }, { t: 0, p: guncelFiyat }],
           baslangicSn: 0,
           bitisSn: Math.floor(Date.now() / 1000),
           gercekMi: false
@@ -1426,9 +1558,7 @@
     }
 
     function zikzakBaslangicEtiketiUret(baslangicSn, bitisSn, gercekMi) {
-      if (!gercekMi || !baslangicSn || baslangicSn <= 0) {
-        return "Dün Kapanış";
-      }
+      if (!gercekMi || !baslangicSn || baslangicSn <= 0) return "Dün Kapanış";
       const basSaniye = baslangicSn > 1e11 ? Math.floor(baslangicSn / 1000) : baslangicSn;
       const referansSn = Math.max(
         Math.floor(Date.now() / 1000),
@@ -1438,13 +1568,8 @@
       const farkSaat = farkSn / 3600;
       const gunFarki = Math.round((tsiTakvimGunuAnahtari(referansSn) - tsiTakvimGunuAnahtari(basSaniye)) / 86400000);
 
-      if (farkSaat < 1) {
-        const dk = Math.max(1, Math.round(farkSn / 60));
-        return `${dk} dk önce`;
-      }
-      if (gunFarki <= 0 || farkSaat < 18) {
-        return `${Math.max(1, Math.round(farkSaat))} saat önce`;
-      }
+      if (farkSaat < 1) return `${Math.max(1, Math.round(farkSn / 60))} dk önce`;
+      if (gunFarki <= 0 || farkSaat < 18) return `${Math.max(1, Math.round(farkSaat))} saat önce`;
       return `${Math.max(1, gunFarki)} gün önce`;
     }
 
@@ -1473,6 +1598,281 @@
       return ogeler;
     }
 
+    const KISA_AYLAR_TR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+
+    function tsiKisaTarihFormatla(sn) {
+      if (!sn || sn <= 0) return "";
+      const saniye = sn > 1e11 ? Math.floor(sn / 1000) : sn;
+      const d = new Date((saniye * 1000) + (3 * 3600 * 1000));
+      return `${d.getUTCDate()} ${KISA_AYLAR_TR[d.getUTCMonth()] || ""}`;
+    }
+
+    function panoramikBaslangicEtiketiUret(basSn, bitSn) {
+      const kisaTarih = tsiKisaTarihFormatla(basSn);
+      if (!basSn || basSn <= 0) return "3 Ay Önce";
+      const bSn = basSn > 1e11 ? Math.floor(basSn / 1000) : basSn;
+      const rSn = Math.max(Math.floor(Date.now() / 1000), bitSn > 1e11 ? Math.floor(bitSn / 1000) : (bitSn || 0));
+      const gunFarki = Math.max(1, Math.round((rSn - bSn) / 86400));
+      let sureKisim = "";
+      if (gunFarki >= 75) sureKisim = "3 ay önce";
+      else if (gunFarki >= 45) sureKisim = "2 ay önce";
+      else if (gunFarki >= 25) sureKisim = "1 ay önce";
+      else sureKisim = `${gunFarki}G önce`;
+      return kisaTarih ? `${kisaTarih} (${sureKisim})` : sureKisim;
+    }
+
+    function panoramikMiniSvgUret(p, guncelFiyat, d15Liste, r15Liste, ob60, yaziKat, W, solX, sagX, maksSagBayrakGen, bayrakSolX) {
+      let hamDizi = Array.isArray(p.zikzak3Ay) ? p.zikzak3Ay : [];
+      if (hamDizi.length < 2 && Array.isArray(p.mumlar60 || p.bars60)) {
+        const c60 = mumdanZikzakCikar(p.mumlar60 || p.bars60, 1500, 15);
+        if (c60 && c60.noktalar.length >= 2) hamDizi = c60.noktalar.map(x => [x.t, x.p]);
+      }
+
+      const noktalar = hamDizi.map(el => {
+        if (Array.isArray(el) && el.length >= 2) return { t: Number(el[0]) || 0, p: Number(el[1]) };
+        if (el && typeof el === "object") return { t: Number(el.t || 0), p: Number(el.p || el.fiyat || 0) };
+        return null;
+      }).filter(x => x && !isNaN(x.p) && x.p > 0);
+
+      if (noktalar.length < 2) {
+        return {
+          hazirMi: false,
+          konumMetin: "",
+          baslikMetin: "3 Aylık Konum",
+          html: `<div class="harita-mini-bilgi">3 aylık panoramik konum verisi hazırlanıyor...</div>`
+        };
+      }
+
+      if (guncelFiyat > 0) noktalar[noktalar.length - 1].p = guncelFiyat;
+
+      let zirveIdx = 0, dipIdx = 0;
+      for (let i = 0; i < noktalar.length; i++) {
+        if (noktalar[i].p >= noktalar[zirveIdx].p) zirveIdx = i;
+        if (noktalar[i].p <= noktalar[dipIdx].p) dipIdx = i;
+      }
+
+      let mutlakZirve = noktalar[zirveIdx].p;
+      let mutlakDip   = noktalar[dipIdx].p;
+      if (Array.isArray(p.ucAyZirve) && Number(p.ucAyZirve[1]) > mutlakZirve) mutlakZirve = Number(p.ucAyZirve[1]);
+      if (Array.isArray(p.ucAyDip) && Number(p.ucAyDip[1]) > 0 && Number(p.ucAyDip[1]) < mutlakDip) mutlakDip = Number(p.ucAyDip[1]);
+      if (guncelFiyat > mutlakZirve) mutlakZirve = guncelFiyat;
+      if (guncelFiyat < mutlakDip)   mutlakDip = guncelFiyat;
+
+      const bantAralik = Math.max(mutlakZirve - mutlakDip, guncelFiyat * 0.012);
+      const konumYuzde = Math.max(0, Math.min(100, Math.round(((guncelFiyat - mutlakDip) / bantAralik) * 100)));
+      const bolgeAd = konumYuzde <= 20 ? "Dip Bölgesi" : (konumYuzde >= 80 ? "Zirve Bölgesi" : "Orta Bant");
+
+      const gorunurHavuz = [mutlakDip, mutlakZirve, guncelFiyat];
+      const tumObFiyatlar = [...d15Liste.map(d => d.fiyat), ...r15Liste.map(r => r.fiyat)];
+      if (ob60.d60) tumObFiyatlar.push(ob60.d60.fiyat);
+      if (ob60.r60) tumObFiyatlar.push(ob60.r60.fiyat);
+
+      const obAltSinir = mutlakDip - bantAralik * 0.28;
+      const obUstSinir = mutlakZirve + bantAralik * 0.28;
+      tumObFiyatlar.forEach(f => {
+        if (f >= obAltSinir && f <= obUstSinir) gorunurHavuz.push(f);
+      });
+
+      const hamMin = Math.min(...gorunurHavuz);
+      const hamMax = Math.max(...gorunurHavuz);
+      const bazSpan = Math.max(hamMax - hamMin, guncelFiyat * 0.015);
+      const yMin = hamMin - bazSpan * 0.18;
+      const yMax = hamMax + bazSpan * 0.18;
+      const ySpan = yMax - yMin;
+
+      const H = Math.round(128 + aktifOnSayfaKademe * 12);
+      const ustY = Math.round(14 * yaziKat);
+      const altY = H - Math.round(21 * yaziKat);
+      const cizimBoy = altY - ustY;
+
+      const yHesapla = (fiyat) => {
+        const oran = (fiyat - yMin) / ySpan;
+        return Math.max(ustY + 2, Math.min(altY - 2, altY - oran * cizimBoy));
+      };
+
+      const zzSolX = solX + 12;
+      const zzSagX = bayrakSolX - 10;
+      const n = noktalar.length;
+      const basSn = noktalar[0].t || 0;
+      const bitSn = noktalar[n - 1].t || 0;
+      const topSureSn = bitSn - basSn;
+
+      const koord = noktalar.map((pt, idx) => {
+        const idxOran = idx / (n - 1);
+        const zamanOran = (topSureSn > 3600 && pt.t >= basSn)
+          ? Math.max(0, Math.min(1, (pt.t - basSn) / topSureSn))
+          : idxOran;
+        const karmaOran = (0.85 * zamanOran) + (0.15 * idxOran);
+        return {
+          x: zzSolX + karmaOran * (zzSagX - zzSolX),
+          y: yHesapla(pt.p),
+          p: pt.p,
+          t: pt.t
+        };
+      });
+
+      const ilkK = koord[0];
+      const sonK = koord[n - 1];
+      const sondanOncekiK = koord[n - 2];
+
+      const zamanSnDenXBul = (dogumSn) => {
+        if (!dogumSn || dogumSn <= 0 || topSureSn <= 3600 || basSn <= 0) return null;
+        const sn = dogumSn > 1e11 ? Math.floor(dogumSn / 1000) : dogumSn;
+        if (sn < basSn - 3600) return solX;
+        if (sn <= basSn) return ilkK.x;
+        if (sn >= bitSn) return sonK.x;
+        for (let i = 0; i < n - 1; i++) {
+          const tA = koord[i].t, tB = koord[i + 1].t;
+          if (sn >= tA && sn <= tB) {
+            if (tB <= tA) return koord[i].x;
+            return koord[i].x + ((sn - tA) / (tB - tA)) * (koord[i + 1].x - koord[i].x);
+          }
+        }
+        return ilkK.x + Math.max(0, Math.min(1, (sn - basSn) / topSureSn)) * (sonK.x - ilkK.x);
+      };
+
+      const xDenZamanSnBul = (hedefX) => {
+        if (topSureSn <= 3600 || basSn <= 0) return 0;
+        for (let i = 0; i < n - 1; i++) {
+          const xA = koord[i].x, xB = koord[i + 1].x;
+          if (hedefX >= xA && hedefX <= xB) {
+            if (xB <= xA) return koord[i].t;
+            return Math.round(koord[i].t + ((hedefX - xA) / (xB - xA)) * (koord[i + 1].t - koord[i].t));
+          }
+        }
+        return Math.round((basSn + bitSn) / 2);
+      };
+
+      const obDogum = (p && p.obDogum && typeof p.obDogum === "object") ? p.obDogum : null;
+      const minRaf15SolX = Math.max(solX + 8, sonK.x - 0.17 * (sonK.x - solX));
+      const min60SolX    = Math.max(solX + 4, sonK.x - 0.06 * (sonK.x - solX));
+
+      const parcalar = [];
+      parcalar.push(`<line x1="${sagX}" y1="${ustY}" x2="${sagX}" y2="${altY}" stroke="#cbd5e1" stroke-width="1" />`);
+      parcalar.push(`<line x1="${solX}" y1="${altY}" x2="${sagX}" y2="${altY}" stroke="#94a3b8" stroke-width="1.15" />`);
+
+      // 1) Doğum noktalı yazısız OB bantları ve duvarları
+      const miniBantBoy = Math.max(3.5, Math.round(cizimBoy * 0.045));
+      d15Liste.forEach(d => {
+        if (d.fiyat < yMin || d.fiyat > yMax) return;
+        const y = yHesapla(d.fiyat);
+        const yAlt = Math.min(altY, y + miniBantBoy);
+        const dogumSn = obDogum ? Number(obDogum[String(d.kod || "").toLowerCase()] || 0) : 0;
+        const gercekX = dogumSn > 0 ? zamanSnDenXBul(dogumSn) : null;
+        const xBas = gercekX !== null ? Math.min(gercekX, minRaf15SolX) : minRaf15SolX;
+
+        parcalar.push(`<rect x="${xBas.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4, sagX - xBas).toFixed(1)}" height="${Math.max(2.5, yAlt - y).toFixed(1)}" fill="#22c55e" fill-opacity="${d.anaMi ? "0.17" : "0.10"}" />`);
+        const dash = d.anaMi ? "" : `stroke-dasharray="2.5,2.5"`;
+        parcalar.push(`<line x1="${xBas.toFixed(1)}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="#16a34a" stroke-width="${d.anaMi ? "1.35" : "1.05"}" ${dash} opacity="0.92" />`);
+      });
+
+      r15Liste.forEach(r => {
+        if (r.fiyat < yMin || r.fiyat > yMax) return;
+        const y = yHesapla(r.fiyat);
+        const yUst = Math.max(ustY, y - miniBantBoy);
+        const dogumSn = obDogum ? Number(obDogum[String(r.kod || "").toLowerCase()] || 0) : 0;
+        const gercekX = dogumSn > 0 ? zamanSnDenXBul(dogumSn) : null;
+        const xBas = gercekX !== null ? Math.min(gercekX, minRaf15SolX) : minRaf15SolX;
+
+        parcalar.push(`<rect x="${xBas.toFixed(1)}" y="${yUst.toFixed(1)}" width="${Math.max(4, sagX - xBas).toFixed(1)}" height="${Math.max(2.5, y - yUst).toFixed(1)}" fill="#ef4444" fill-opacity="${r.anaMi ? "0.17" : "0.10"}" />`);
+        const dash = r.anaMi ? "" : `stroke-dasharray="2.5,2.5"`;
+        parcalar.push(`<line x1="${xBas.toFixed(1)}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="#dc2626" stroke-width="${r.anaMi ? "1.35" : "1.05"}" ${dash} opacity="0.92" />`);
+      });
+
+      const miniUstDuvarCiz = (duvarObj, tip) => {
+        if (!duvarObj || duvarObj.fiyat < yMin || duvarObj.fiyat > yMax) return;
+        const y = yHesapla(duvarObj.fiyat);
+        const sk = Boolean(duvarObj.sonKaleMi);
+        const renk = sk ? (tip === "D" ? "#b45309" : "#c2410c") : (tip === "D" ? "#065f46" : "#991b1b");
+        const dash = sk ? "7.5,3" : "6,4";
+        const anahtar = sk ? (tip === "D" ? "d1g" : "r1g") : (tip === "D" ? "d60" : "r60");
+        const dogumSn = obDogum ? Number(obDogum[anahtar] || 0) : 0;
+        const gercekX = dogumSn > 0 ? zamanSnDenXBul(dogumSn) : null;
+        const xBas = gercekX !== null ? Math.min(gercekX, min60SolX) : solX;
+
+        parcalar.push(`<line x1="${xBas.toFixed(1)}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="${renk}" stroke-width="1.75" stroke-dasharray="${dash}" opacity="0.92" />`);
+        if (xBas > solX + 3) {
+          parcalar.push(`<circle cx="${xBas.toFixed(1)}" cy="${y.toFixed(1)}" r="2.0" fill="${renk}" />`);
+        }
+      };
+      miniUstDuvarCiz(ob60.r60, "R");
+      miniUstDuvarCiz(ob60.d60, "D");
+
+      // 2) Zaman ekseni ve 3 aylık zikzak (Açık mavi dolgu yok)
+      const tarihFont = (8.9 * yaziKat).toFixed(1);
+      const yaziAltY = (altY + 14 * yaziKat).toFixed(1);
+      const solTarihMetin = panoramikBaslangicEtiketiUret(basSn, bitSn);
+      const ortaX = (ilkK.x + sonK.x) / 2;
+      const ortaSn = xDenZamanSnBul(ortaX);
+      const ortaTarihMetin = ortaSn > 0 ? tsiKisaTarihFormatla(ortaSn) : "";
+
+      parcalar.push(`<line x1="${ilkK.x.toFixed(1)}" y1="${ilkK.y.toFixed(1)}" x2="${ilkK.x.toFixed(1)}" y2="${altY}" stroke="#64748b" stroke-width="1" stroke-dasharray="2,3" opacity="0.65" />`);
+      parcalar.push(`<circle cx="${ilkK.x.toFixed(1)}" cy="${altY}" r="2.5" fill="#475569" />`);
+      parcalar.push(`<text x="${(solX + 4).toFixed(1)}" y="${yaziAltY}" text-anchor="start" font-size="${tarihFont}" font-weight="800" fill="#475569">${htmlGuvenliYap(solTarihMetin)}</text>`);
+
+      if (ortaTarihMetin && (sonK.x - ilkK.x) > 140) {
+        parcalar.push(`<line x1="${ortaX.toFixed(1)}" y1="${altY - 2.5}" x2="${ortaX.toFixed(1)}" y2="${altY + 2.5}" stroke="#94a3b8" stroke-width="1.2" />`);
+        parcalar.push(`<text x="${ortaX.toFixed(1)}" y="${yaziAltY}" text-anchor="middle" font-size="${tarihFont}" font-weight="700" fill="#64748b">${htmlGuvenliYap(ortaTarihMetin)}</text>`);
+      }
+
+      parcalar.push(`<line x1="${sonK.x.toFixed(1)}" y1="${sonK.y.toFixed(1)}" x2="${sonK.x.toFixed(1)}" y2="${altY}" stroke="#0284c7" stroke-width="1" stroke-dasharray="2,3" opacity="0.65" />`);
+      parcalar.push(`<circle cx="${sonK.x.toFixed(1)}" cy="${altY}" r="2.6" fill="#0284c7" />`);
+      parcalar.push(`<text x="${sonK.x.toFixed(1)}" y="${yaziAltY}" text-anchor="middle" font-size="${tarihFont}" font-weight="800" fill="#0369a1">Şimdi</text>`);
+
+      if (koord.length > 2) {
+        const gecmisStr = koord.slice(0, -1).map(k => `${k.x.toFixed(1)},${k.y.toFixed(1)}`).join(" ");
+        parcalar.push(`<polyline points="${gecmisStr}" fill="none" stroke="#334155" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" />`);
+      }
+      parcalar.push(`<line x1="${sondanOncekiK.x.toFixed(1)}" y1="${sondanOncekiK.y.toFixed(1)}" x2="${sonK.x.toFixed(1)}" y2="${sonK.y.toFixed(1)}" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round" />`);
+
+      for (let i = 0; i < n - 1; i++) {
+        const k = koord[i];
+        if (i === zirveIdx || i === dipIdx) continue;
+        parcalar.push(`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="2.2" fill="#ffffff" stroke="#475569" stroke-width="1.3" />`);
+      }
+
+      // 3) Yalnızca 3 Kritik Fiyat: Zirve, Dip, Şimdi
+      const etiketFont = (9.0 * yaziKat).toFixed(1);
+      const etiketBoy = 13.0 * yaziKat;
+      const zirveK = koord[zirveIdx];
+      const dipK   = koord[dipIdx];
+
+      parcalar.push(`<circle cx="${zirveK.x.toFixed(1)}" cy="${zirveK.y.toFixed(1)}" r="3.4" fill="#b91c1c" stroke="#ffffff" stroke-width="1.1" />`);
+      parcalar.push(`<circle cx="${dipK.x.toFixed(1)}" cy="${dipK.y.toFixed(1)}" r="3.4" fill="#15803d" stroke="#ffffff" stroke-width="1.1" />`);
+      parcalar.push(`<circle cx="${sonK.x.toFixed(1)}" cy="${sonK.y.toFixed(1)}" r="4.3" fill="#0284c7" />`);
+
+      const zirveMetin = haritaFiyatFormatla(mutlakZirve, ySpan);
+      const zirveGen = Math.max(Math.round(34 * yaziKat), Math.round(zirveMetin.length * 5.4 * yaziKat + 9));
+      const zirveMerkezX = Math.max(solX + zirveGen / 2 + 2, Math.min(bayrakSolX - zirveGen / 2 - 4, zirveK.x));
+      const zirveYaziY = Math.max(ustY + 9.5 * yaziKat, zirveK.y - 5.5);
+      parcalar.push(`<rect x="${(zirveMerkezX - zirveGen / 2).toFixed(1)}" y="${(zirveYaziY - 9.8 * yaziKat).toFixed(1)}" width="${zirveGen}" height="${etiketBoy.toFixed(1)}" rx="3.5" fill="#ffffff" fill-opacity="0.90" stroke="#fca5a5" stroke-width="0.9" />`);
+      parcalar.push(`<text x="${zirveMerkezX.toFixed(1)}" y="${zirveYaziY.toFixed(1)}" text-anchor="middle" font-size="${etiketFont}" font-weight="800" fill="#991b1b">${htmlGuvenliYap(zirveMetin)}</text>`);
+
+      const dipMetin = haritaFiyatFormatla(mutlakDip, ySpan);
+      const dipGen = Math.max(Math.round(34 * yaziKat), Math.round(dipMetin.length * 5.4 * yaziKat + 9));
+      const dipMerkezX = Math.max(solX + dipGen / 2 + 2, Math.min(bayrakSolX - dipGen / 2 - 4, dipK.x));
+      const dipYaziY = Math.min(altY - 3.5, dipK.y + 12.2 * yaziKat);
+      parcalar.push(`<rect x="${(dipMerkezX - dipGen / 2).toFixed(1)}" y="${(dipYaziY - 9.8 * yaziKat).toFixed(1)}" width="${dipGen}" height="${etiketBoy.toFixed(1)}" rx="3.5" fill="#ffffff" fill-opacity="0.90" stroke="#86efac" stroke-width="0.9" />`);
+      parcalar.push(`<text x="${dipMerkezX.toFixed(1)}" y="${dipYaziY.toFixed(1)}" text-anchor="middle" font-size="${etiketFont}" font-weight="800" fill="#166534">${htmlGuvenliYap(dipMetin)}</text>`);
+
+      const canliMetin = `${haritaFiyatFormatla(guncelFiyat, ySpan)} ●`;
+      const canliKutuBoy = 15.6 * yaziKat;
+      const canliFont = (9.1 * yaziKat).toFixed(1);
+      const canliGen = Math.min(maksSagBayrakGen, Math.max(Math.round(48 * yaziKat), Math.round(canliMetin.length * 5.4 * yaziKat + 10)));
+      const canliY = Math.max(ustY + canliKutuBoy / 2, Math.min(altY - canliKutuBoy / 2, sonK.y));
+      parcalar.push(`<line x1="${sonK.x.toFixed(1)}" y1="${sonK.y.toFixed(1)}" x2="${bayrakSolX}" y2="${canliY.toFixed(1)}" stroke="#0284c7" stroke-width="1.5" />`);
+      parcalar.push(`<rect x="${bayrakSolX}" y="${(canliY - canliKutuBoy / 2).toFixed(1)}" width="${canliGen}" height="${canliKutuBoy.toFixed(1)}" rx="4.5" fill="#0284c7" />`);
+      parcalar.push(`<text x="${(bayrakSolX + canliGen / 2).toFixed(1)}" y="${(canliY + 3.2 * yaziKat).toFixed(1)}" text-anchor="middle" font-size="${canliFont}" font-weight="800" fill="#ffffff">${htmlGuvenliYap(canliMetin)}</text>`);
+
+      const svgMini = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3 Aylık Panoramik Konum Haritası">${parcalar.join("")}</svg>`;
+      return {
+        hazirMi: true,
+        baslikMetin: "3 Aylık Konum (60dk)",
+        konumMetin: `3A Bantta %${konumYuzde} · ${bolgeAd}`,
+        html: svgMini
+      };
+    }
+
     function birlesikHaritaSvgUret(kartKaydi) {
       const p = kartKaydi.veri || {};
       const kategori = kartKaydi.kategori;
@@ -1484,7 +1884,8 @@
 
       if (!guncelFiyat) {
         return {
-          svg: `<div class="ozet-bilgi-mesaj">Bu enstrüman için güncel fiyat verisi henüz bulunmuyor.</div>`,
+          svg: `<div class="ozet-bilgi-mesaj">Güncel fiyat verisi henüz bulunmuyor.</div>`,
+          mini: { hazirMi: false, baslikMetin: "3 Aylık Konum", konumMetin: "", html: "" },
           tamVeriVar: false
         };
       }
@@ -1492,12 +1893,11 @@
       const d15Liste = ob15SeviyeleriniCoz(p.destek, "D", guncelFiyat);
       const r15Liste = ob15SeviyeleriniCoz(p.direnc, "R", guncelFiyat);
       const ustMetin = String(p.ustYapi || p.tf2Ozet || p.ustYon || "");
-      const ob60 = ob60DuvarlariniCoz(ustMetin, guncelFiyat);
+      const ob60 = ob60DuvarlariniCoz(ustMetin, guncelFiyat, p.destek, p.direnc);
       const bayraklar = pozisyonBayraklariniCoz(p, kategori, guncelFiyat);
       const zzVeri = kayittanZikzakHazirla(p, guncelFiyat, gunlukPct);
       const zzNoktalar = zzVeri.noktalar;
 
-      // Çekirdek görünüm aralığını hesapla (aşırı uzaktaki dış duvarların grafiği ezmesini engelle)
       const cekirdekHavuz = [guncelFiyat, ...zzNoktalar.map(z => z.p)];
       bayraklar.forEach(b => cekirdekHavuz.push(b.fiyat));
       d15Liste.filter(d => d.anaMi).forEach(d => cekirdekHavuz.push(d.fiyat));
@@ -1513,19 +1913,21 @@
       const cekAralik = cekMax - cekMin;
       const disSinirAlt = cekMin - cekAralik * 1.45;
       const disSinirUst = cekMax + cekAralik * 1.45;
+      const sonKaleSinirAlt = Math.min(disSinirAlt, guncelFiyat * 0.95);
+      const sonKaleSinirUst = Math.max(disSinirUst, guncelFiyat * 1.05);
 
       const tumGorunurHavuz = [...cekirdekHavuz];
       const disSeviyeler = [
-        ...d15Liste.filter(d => !d.anaMi).map(d => d.fiyat),
-        ...r15Liste.filter(r => !r.anaMi).map(r => r.fiyat)
+        ...d15Liste.filter(d => !d.anaMi).map(d => ({ f: d.fiyat, sk: false })),
+        ...r15Liste.filter(r => !r.anaMi).map(r => ({ f: r.fiyat, sk: false }))
       ];
-      if (ob60.d60) disSeviyeler.push(ob60.d60.fiyat);
-      if (ob60.r60) disSeviyeler.push(ob60.r60.fiyat);
+      if (ob60.d60) disSeviyeler.push({ f: ob60.d60.fiyat, sk: Boolean(ob60.d60.sonKaleMi) });
+      if (ob60.r60) disSeviyeler.push({ f: ob60.r60.fiyat, sk: Boolean(ob60.r60.sonKaleMi) });
 
       for (const sv of disSeviyeler) {
-        if (sv >= disSinirAlt && sv <= disSinirUst) {
-          tumGorunurHavuz.push(sv);
-        }
+        const altLim = sv.sk ? sonKaleSinirAlt : disSinirAlt;
+        const ustLim = sv.sk ? sonKaleSinirUst : disSinirUst;
+        if (sv.f >= altLim && sv.f <= ustLim) tumGorunurHavuz.push(sv.f);
       }
 
       let hamMin = Math.min(...tumGorunurHavuz);
@@ -1535,10 +1937,13 @@
       const yMax = hamMax + bazAralik * 0.13;
       const yAralik = yMax - yMin;
 
-      // SVG Koordinat Sistemi
-      const W = 388, H = 338;
-      const solX = 8, sagX = 338;
-      const ustY = 16, altY = 292;
+      const yaziKat = aktifOnSayfaKademe === 2 ? 1.26 : (aktifOnSayfaKademe === 1 ? 1.13 : 1.0);
+      const W = 460;
+      const H = Math.round(304 + aktifOnSayfaKademe * 24);
+      const solX = 6;
+      const sagX = aktifOnSayfaKademe === 2 ? 386 : (aktifOnSayfaKademe === 1 ? 394 : 400);
+      const ustY = Math.round(15 * yaziKat);
+      const altY = H - Math.round(42 * (1 + aktifOnSayfaKademe * 0.08));
       const cizimBoy = altY - ustY;
 
       const yHesapla = (fiyat) => {
@@ -1549,39 +1954,36 @@
       const yKistiMi = (fiyat) => (fiyat < yMin ? "alt" : fiyat > yMax ? "ust" : "");
 
       let parcalar = [];
+      const doluEtiketKutulari = [];
 
-      // 1) Yatay Izgara & Sağ Y-Ekseni Fiyat Kademeleri (5 kademe)
+      const eksenFont = (9.5 * yaziKat).toFixed(1);
       for (let i = 0; i <= 4; i++) {
         const kOran = i / 4;
         const kFiyat = yMin + kOran * yAralik;
         const ky = altY - kOran * cizimBoy;
         parcalar.push(`<line x1="${solX}" y1="${ky.toFixed(1)}" x2="${sagX}" y2="${ky.toFixed(1)}" stroke="#cbd5e1" stroke-width="0.8" stroke-dasharray="2,3" opacity="0.7" />`);
         parcalar.push(`<line x1="${sagX}" y1="${ky.toFixed(1)}" x2="${sagX + 3.5}" y2="${ky.toFixed(1)}" stroke="#94a3b8" stroke-width="1" />`);
-        parcalar.push(`<text x="${sagX + 6}" y="${(ky + 3.2).toFixed(1)}" font-size="9.5" font-weight="600" fill="#64748b">${haritaFiyatFormatla(kFiyat, yAralik)}</text>`);
+        parcalar.push(`<text x="${sagX + 5.5}" y="${(ky + 3.2 * yaziKat).toFixed(1)}" font-size="${eksenFont}" font-weight="700" fill="#64748b">${haritaFiyatFormatla(kFiyat, yAralik)}</text>`);
       }
 
-      // Sağ ve Alt Ana Eksen Çizgileri
       parcalar.push(`<line x1="${sagX}" y1="${ustY}" x2="${sagX}" y2="${altY}" stroke="#cbd5e1" stroke-width="1.1" />`);
       parcalar.push(`<line x1="${solX}" y1="${altY}" x2="${sagX}" y2="${altY}" stroke="#94a3b8" stroke-width="1.3" />`);
 
-      // 2) 15dk Destek ve Direnç Order Block Bantları + Sol Etiketler
       const solEtiketler = [];
       const bantKalinlik = Math.max(8, Math.round(cizimBoy * 0.033));
+      const solFont = (9.3 * yaziKat).toFixed(1);
 
       d15Liste.forEach(d => {
         const y = yHesapla(d.fiyat);
         const kisti = yKistiMi(d.fiyat);
-        const alpha = d.anaMi
-          ? (d.hacimPct !== null ? (0.11 + (Math.min(100, d.hacimPct) / 100) * 0.17) : 0.17)
-          : 0.10;
+        const alpha = d.anaMi ? (d.hacimPct !== null ? (0.11 + (Math.min(100, d.hacimPct) / 100) * 0.17) : 0.17) : 0.10;
         const yBantUst = y;
         const yBantAlt = Math.min(altY, y + bantKalinlik);
         if (!kisti) {
           parcalar.push(`<rect x="${solX}" y="${yBantUst.toFixed(1)}" width="${sagX - solX}" height="${Math.max(4, yBantAlt - yBantUst).toFixed(1)}" fill="#22c55e" fill-opacity="${alpha.toFixed(2)}" />`);
         }
         const dash = d.anaMi ? "" : `stroke-dasharray="2.5,2.5"`;
-        const kalin = d.anaMi ? "1.5" : "1.1";
-        parcalar.push(`<line x1="${solX}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="#16a34a" stroke-width="${kalin}" ${dash} opacity="0.9" />`);
+        parcalar.push(`<line x1="${solX}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="#16a34a" stroke-width="${d.anaMi ? "1.5" : "1.1"}" ${dash} opacity="0.9" />`);
 
         const pctKisim = d.uzaklikPct !== null ? `%${d.uzaklikPct.toFixed(1)}` : "";
         const volKisim = d.hacimPct !== null ? ` | H:%${d.hacimPct}${d.hacimPct >= 50 ? " Güçlü" : ""}` : "";
@@ -1590,24 +1992,21 @@
         solEtiketler.push({
           metin: `${okOnEk}[15dk ${d.kod}] ${haritaFiyatFormatla(d.fiyat, yAralik)}${parantez}`,
           renk: "#15803d",
-          yEtiket: d.anaMi ? Math.min(altY - 6, yBantAlt + 10) : Math.max(ustY + 10, y - 5)
+          yEtiket: d.anaMi ? Math.min(altY - 6, yBantAlt + 10 * yaziKat) : Math.max(ustY + 10 * yaziKat, y - 5)
         });
       });
 
       r15Liste.forEach(r => {
         const y = yHesapla(r.fiyat);
         const kisti = yKistiMi(r.fiyat);
-        const alpha = r.anaMi
-          ? (r.hacimPct !== null ? (0.11 + (Math.min(100, r.hacimPct) / 100) * 0.17) : 0.17)
-          : 0.10;
+        const alpha = r.anaMi ? (r.hacimPct !== null ? (0.11 + (Math.min(100, r.hacimPct) / 100) * 0.17) : 0.17) : 0.10;
         const yBantAlt = y;
         const yBantUst = Math.max(ustY, y - bantKalinlik);
         if (!kisti) {
           parcalar.push(`<rect x="${solX}" y="${yBantUst.toFixed(1)}" width="${sagX - solX}" height="${Math.max(4, yBantAlt - yBantUst).toFixed(1)}" fill="#ef4444" fill-opacity="${alpha.toFixed(2)}" />`);
         }
         const dash = r.anaMi ? "" : `stroke-dasharray="2.5,2.5"`;
-        const kalin = r.anaMi ? "1.4" : "1.1";
-        parcalar.push(`<line x1="${solX}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="#dc2626" stroke-width="${kalin}" ${dash} opacity="0.88" />`);
+        parcalar.push(`<line x1="${solX}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="#dc2626" stroke-width="${r.anaMi ? "1.4" : "1.1"}" ${dash} opacity="0.88" />`);
 
         const pctKisim = r.uzaklikPct !== null ? `%${r.uzaklikPct.toFixed(1)}` : "";
         const volKisim = r.hacimPct !== null ? ` | H:%${r.hacimPct}${r.hacimPct >= 50 ? " Güçlü" : ""}` : "";
@@ -1616,39 +2015,64 @@
         solEtiketler.push({
           metin: `${okOnEk}[15dk ${r.kod}] ${haritaFiyatFormatla(r.fiyat, yAralik)}${parantez}`,
           renk: "#dc2626",
-          yEtiket: Math.max(ustY + 10, yBantUst - 4)
+          yEtiket: Math.max(ustY + 10 * yaziKat, yBantUst - 4)
         });
       });
 
-      // 3) 60dk Ana Duvarlar (Kalın Kesikli Hat + Orta Koyu Kapsül)
-      const ortaDuvarCiz = (duvarObj, etiketOnEk, cizgiRenk, xMerkez) => {
+      const maksSagBayrakGen = Math.round(72 * yaziKat);
+      const bayrakSolX = sagX - maksSagBayrakGen - 3;
+      const ortaFont = (9.1 * yaziKat).toFixed(1);
+      const ortaKutuBoy = 16.4 * yaziKat;
+
+      const ortaDuvarCiz = (duvarObj, etiketOnEk, varsayilanRenk, xMerkez) => {
         if (!duvarObj) return;
         const y = yHesapla(duvarObj.fiyat);
         const kisti = yKistiMi(duvarObj.fiyat);
         const ok = kisti === "ust" ? "▲ " : kisti === "alt" ? "▼ " : "";
         const pctMetin = duvarObj.uzaklikPct !== null ? ` (%${duvarObj.uzaklikPct.toFixed(1)})` : "";
-        const tamMetin = `${ok}[60dk ${etiketOnEk}] ${haritaFiyatFormatla(duvarObj.fiyat, yAralik)}${pctMetin}`;
-        const kutuGen = Math.max(84, Math.round(tamMetin.length * 5.6 + 12));
+        const sonKaleMi = Boolean(duvarObj.sonKaleMi);
+        const cizgiRenk = sonKaleMi ? (etiketOnEk === "D" ? "#b45309" : "#c2410c") : varsayilanRenk;
+        const baslikKisim = sonKaleMi ? `[1G SON KALE ${etiketOnEk}]` : `[60dk ${etiketOnEk}]`;
+        const tamMetin = `${ok}${baslikKisim} ${haritaFiyatFormatla(duvarObj.fiyat, yAralik)}${pctMetin}`;
+        const kutuGen = Math.max(Math.round(84 * yaziKat), Math.round(tamMetin.length * 5.35 * yaziKat + 12));
+        const kutuSolX = Math.max(solX + 6, Math.min((bayrakSolX - 4) - kutuGen, xMerkez - kutuGen / 2));
+        const yaziMerkezX = kutuSolX + kutuGen / 2;
 
-        parcalar.push(`<line x1="${solX}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="${cizgiRenk}" stroke-width="2.1" stroke-dasharray="7,4.5" opacity="0.92" />`);
-        parcalar.push(`<rect x="${(xMerkez - kutuGen / 2).toFixed(1)}" y="${(y - 8).toFixed(1)}" width="${kutuGen}" height="16" rx="4.5" fill="${cizgiRenk}" />`);
-        parcalar.push(`<text x="${xMerkez}" y="${(y + 3.4).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">${htmlGuvenliYap(tamMetin)}</text>`);
+        if (sonKaleMi && !kisti) {
+          const bantY = etiketOnEk === "D" ? y : Math.max(ustY, y - 8);
+          const bantH = etiketOnEk === "D" ? Math.max(3, Math.min(8, altY - y)) : Math.max(3, y - bantY);
+          const bantRenk = etiketOnEk === "D" ? "#f59e0b" : "#ea580c";
+          parcalar.push(`<rect x="${solX}" y="${bantY.toFixed(1)}" width="${sagX - solX}" height="${bantH.toFixed(1)}" fill="${bantRenk}" fill-opacity="0.14" />`);
+        }
+
+        const dashDesen = sonKaleMi ? "8.5,3.5" : "7,4.5";
+        parcalar.push(`<line x1="${solX}" y1="${y.toFixed(1)}" x2="${sagX}" y2="${y.toFixed(1)}" stroke="${cizgiRenk}" stroke-width="${sonKaleMi ? "2.3" : "2.1"}" stroke-dasharray="${dashDesen}" opacity="0.94" />`);
+        parcalar.push(`<rect x="${kutuSolX.toFixed(1)}" y="${(y - ortaKutuBoy / 2).toFixed(1)}" width="${kutuGen}" height="${ortaKutuBoy.toFixed(1)}" rx="4.5" fill="${cizgiRenk}" />`);
+        parcalar.push(`<text x="${yaziMerkezX.toFixed(1)}" y="${(y + 3.4 * yaziKat).toFixed(1)}" text-anchor="middle" font-size="${ortaFont}" font-weight="800" fill="#ffffff">${htmlGuvenliYap(tamMetin)}</text>`);
+        doluEtiketKutulari.push({
+          x1: kutuSolX - 2, x2: kutuSolX + kutuGen + 2,
+          y1: y - ortaKutuBoy / 2 - 2, y2: y + ortaKutuBoy / 2 + 2
+        });
       };
 
-      ortaDuvarCiz(ob60.r60, "R", "#991b1b", 184);
-      ortaDuvarCiz(ob60.d60, "D", "#065f46", 172);
+      ortaDuvarCiz(ob60.r60, "R", "#991b1b", 214);
+      ortaDuvarCiz(ob60.d60, "D", "#065f46", 202);
 
-      // Sol 15dk etiketlerini dikey çakışmasız çiz
-      dikeyEtiketCakismaCoz(solEtiketler, 13.5, ustY + 9, altY - 6);
+      dikeyEtiketCakismaCoz(solEtiketler, 13.8 * yaziKat, ustY + 10 * yaziKat, altY - 6);
+      const solKutuBoy = 12.6 * yaziKat;
       solEtiketler.forEach(et => {
-        const tahminiGen = Math.min(210, Math.round(et.metin.length * 5.2 + 6));
-        parcalar.push(`<rect x="${solX + 2}" y="${(et.yEtiket - 9.5).toFixed(1)}" width="${tahminiGen}" height="12.5" rx="3" fill="#ffffff" fill-opacity="0.82" />`);
-        parcalar.push(`<text x="${solX + 4}" y="${et.yEtiket.toFixed(1)}" font-size="9.4" font-weight="800" fill="${et.renk}">${htmlGuvenliYap(et.metin)}</text>`);
+        const tahminiGen = Math.min(sagX - 24, Math.round(et.metin.length * 5.2 * yaziKat + 7));
+        const yUstKutu = et.yEtiket - 9.6 * yaziKat;
+        parcalar.push(`<rect x="${solX + 2}" y="${yUstKutu.toFixed(1)}" width="${tahminiGen}" height="${solKutuBoy.toFixed(1)}" rx="3" fill="#ffffff" fill-opacity="0.86" />`);
+        parcalar.push(`<text x="${solX + 4}" y="${et.yEtiket.toFixed(1)}" font-size="${solFont}" font-weight="800" fill="${et.renk}">${htmlGuvenliYap(et.metin)}</text>`);
+        doluEtiketKutulari.push({
+          x1: solX + 1, x2: solX + 2 + tahminiGen + 2,
+          y1: yUstKutu - 1, y2: yUstKutu + solKutuBoy + 1
+        });
       });
 
-      // 4) Zikzak Fiyat Yapısı + Dikey Başlangıç İz Düşümü + Alt Eksen Çentiği
-      const zzSolX = 86;
-      const zzSagX = bayraklar.length > 1 ? 236 : 254;
+      const zzSolX = 68;
+      const zzSagX = bayraklar.length > 1 ? (bayrakSolX - 20) : (bayrakSolX - 10);
       const nZz = zzNoktalar.length;
 
       if (nZz >= 2) {
@@ -1662,54 +2086,79 @@
         const sonNokta = zzKoord[zzKoord.length - 1];
         const sondanOnceki = zzKoord[zzKoord.length - 2];
 
-        // İlk noktadan alt eksene dikey noktalı iz düşümü + çentik + dinamik "X gün önce" rozeti
+        const altRozetFont = (9.5 * yaziKat).toFixed(1);
+        const altRozetBoy = Math.round(17 * yaziKat);
         const basEtiket = zikzakBaslangicEtiketiUret(zzVeri.baslangicSn, zzVeri.bitisSn, zzVeri.gercekMi);
-        const basRozetGen = Math.max(54, Math.round(basEtiket.length * 5.6 + 12));
+        const basRozetGen = Math.max(Math.round(54 * yaziKat), Math.round(basEtiket.length * 5.6 * yaziKat + 12));
         parcalar.push(`<line x1="${ilkNokta.x.toFixed(1)}" y1="${ilkNokta.y.toFixed(1)}" x2="${ilkNokta.x.toFixed(1)}" y2="${altY}" stroke="#64748b" stroke-width="1.2" stroke-dasharray="2.5,3.5" opacity="0.8" />`);
         parcalar.push(`<line x1="${ilkNokta.x.toFixed(1)}" y1="${altY - 4}" x2="${ilkNokta.x.toFixed(1)}" y2="${altY + 5}" stroke="#334155" stroke-width="2" />`);
         parcalar.push(`<circle cx="${ilkNokta.x.toFixed(1)}" cy="${altY}" r="3.2" fill="#334155" />`);
-        parcalar.push(`<rect x="${(ilkNokta.x - basRozetGen / 2).toFixed(1)}" y="${altY + 8}" width="${basRozetGen}" height="17" rx="4.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />`);
-        parcalar.push(`<text x="${ilkNokta.x.toFixed(1)}" y="${altY + 19.6}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#334155">${htmlGuvenliYap(basEtiket)}</text>`);
+        parcalar.push(`<rect x="${(ilkNokta.x - basRozetGen / 2).toFixed(1)}" y="${altY + 7}" width="${basRozetGen}" height="${altRozetBoy}" rx="4.5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1" />`);
+        parcalar.push(`<text x="${ilkNokta.x.toFixed(1)}" y="${(altY + 7 + altRozetBoy * 0.69).toFixed(1)}" text-anchor="middle" font-size="${altRozetFont}" font-weight="800" fill="#334155">${htmlGuvenliYap(basEtiket)}</text>`);
 
-        // Son noktadan ("Şimdi") alt eksene ince mavi iz düşümü
         parcalar.push(`<line x1="${sonNokta.x.toFixed(1)}" y1="${sonNokta.y.toFixed(1)}" x2="${sonNokta.x.toFixed(1)}" y2="${altY}" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="2.5,3.5" opacity="0.6" />`);
         parcalar.push(`<circle cx="${sonNokta.x.toFixed(1)}" cy="${altY}" r="2.9" fill="#0284c7" />`);
-        parcalar.push(`<text x="${sonNokta.x.toFixed(1)}" y="${altY + 19.6}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">Şimdi</text>`);
+        parcalar.push(`<text x="${sonNokta.x.toFixed(1)}" y="${(altY + 7 + altRozetBoy * 0.69).toFixed(1)}" text-anchor="middle" font-size="${altRozetFont}" font-weight="800" fill="#0369a1">Şimdi</text>`);
 
-        // Ana Zikzak Çizgisi (Son aktif dalga mavi, önceki dalgalar koyu antrasit)
         if (zzKoord.length > 2) {
           const gecmisNoktalarStr = zzKoord.slice(0, -1).map(k => `${k.x.toFixed(1)},${k.y.toFixed(1)}`).join(" ");
           parcalar.push(`<polyline points="${gecmisNoktalarStr}" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />`);
         }
         parcalar.push(`<line x1="${sondanOnceki.x.toFixed(1)}" y1="${sondanOnceki.y.toFixed(1)}" x2="${sonNokta.x.toFixed(1)}" y2="${sonNokta.y.toFixed(1)}" stroke="#0284c7" stroke-width="2.7" stroke-linecap="round" />`);
 
-        // Zikzak Köşe Düğümleri
         for (let i = 0; i < zzKoord.length - 1; i++) {
           const k = zzKoord[i];
-          if (i === 0) {
-            parcalar.push(`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="3.8" fill="#334155" />`);
-          } else {
-            parcalar.push(`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.7" />`);
-          }
+          if (i === 0) parcalar.push(`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="3.8" fill="#334155" />`);
+          else parcalar.push(`<circle cx="${k.x.toFixed(1)}" cy="${k.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#334155" stroke-width="1.7" />`);
         }
         parcalar.push(`<circle cx="${sonNokta.x.toFixed(1)}" cy="${sonNokta.y.toFixed(1)}" r="4.8" fill="#0284c7" />`);
 
-        // İlk nokta, En Yüksek Tepe ve En Düşük Dip fiyat etiketleri
+        const pivFont = (9.2 * yaziKat).toFixed(1);
+        const pivBoy = 12.2 * yaziKat;
         let enYuksekIdx = 0, enDusukIdx = 0;
         for (let i = 0; i < zzKoord.length - 1; i++) {
           if (zzKoord[i].p > zzKoord[enYuksekIdx].p) enYuksekIdx = i;
           if (zzKoord[i].p < zzKoord[enDusukIdx].p) enDusukIdx = i;
         }
+
+        const kutuCakisiyorMu = (xMerkez, yYazi, gen) => {
+          const bx1 = xMerkez - gen / 2, bx2 = xMerkez + gen / 2;
+          const by1 = yYazi - 9.5 * yaziKat, by2 = by1 + pivBoy;
+          for (let q = 0; q < doluEtiketKutulari.length; q++) {
+            const d = doluEtiketKutulari[q];
+            if (bx1 < d.x2 && bx2 > d.x1 && by1 < d.y2 && by2 > d.y1) return true;
+          }
+          return false;
+        };
+
         const isaretlenecekIndeksler = new Set([0, enYuksekIdx, enDusukIdx]);
         isaretlenecekIndeksler.forEach(idx => {
           const k = zzKoord[idx];
+          const metin = haritaFiyatFormatla(k.p, yAralik);
+          const gen = Math.max(Math.round(30 * yaziKat), Math.round(metin.length * 5.4 * yaziKat + 8));
           const komsuY = idx < zzKoord.length - 1 ? zzKoord[idx + 1].y : zzKoord[idx - 1].y;
           const tepeMi = k.y <= komsuY;
-          const yaziY = tepeMi ? Math.max(ustY + 9, k.y - 6.5) : Math.min(altY - 5, k.y + 12.5);
-          parcalar.push(`<text x="${k.x.toFixed(1)}" y="${yaziY.toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">${haritaFiyatFormatla(k.p, yAralik)}</text>`);
+          const ustAday = Math.max(ustY + 10 * yaziKat, k.y - 7);
+          const altAday = Math.min(altY - 5, k.y + 13.5 * yaziKat);
+          const adaylar = tepeMi
+            ? [ustAday, altAday, Math.max(ustY + 10 * yaziKat, k.y - 20 * yaziKat), Math.min(altY - 5, k.y + 25 * yaziKat)]
+            : [altAday, ustAday, Math.min(altY - 5, k.y + 25 * yaziKat), Math.max(ustY + 10 * yaziKat, k.y - 20 * yaziKat)];
+
+          let secilenY = adaylar[0];
+          for (let a = 0; a < adaylar.length; a++) {
+            if (!kutuCakisiyorMu(k.x, adaylar[a], gen)) {
+              secilenY = adaylar[a];
+              break;
+            }
+          }
+          parcalar.push(`<rect x="${(k.x - gen / 2).toFixed(1)}" y="${(secilenY - 9.5 * yaziKat).toFixed(1)}" width="${gen}" height="${pivBoy.toFixed(1)}" rx="3" fill="#ffffff" fill-opacity="0.86" />`);
+          parcalar.push(`<text x="${k.x.toFixed(1)}" y="${secilenY.toFixed(1)}" text-anchor="middle" font-size="${pivFont}" font-weight="800" fill="#0f172a">${htmlGuvenliYap(metin)}</text>`);
+          doluEtiketKutulari.push({
+            x1: k.x - gen / 2, x2: k.x + gen / 2,
+            y1: secilenY - 9.5 * yaziKat, y2: secilenY - 9.5 * yaziKat + pivBoy
+          });
         });
 
-        // 5) Sağ Kısa Bayraklar (Giriş / SL / TP / RE ve Güncel Fiyat)
         const sagBayraklar = bayraklar.map(b => {
           const yGercek = yHesapla(b.fiyat);
           const metin = `${b.onEk || ""}${haritaFiyatFormatla(b.fiyat, yAralik)}${b.sonEk || ""}`;
@@ -1722,9 +2171,10 @@
           };
         });
 
-        dikeyEtiketCakismaCoz(sagBayraklar, 18.5, ustY + 10, altY - 10);
+        const bayrakKutuBoy = 16.4 * yaziKat;
+        const bayrakFont = (9.3 * yaziKat).toFixed(1);
+        dikeyEtiketCakismaCoz(sagBayraklar, 18.6 * yaziKat, ustY + 10 * yaziKat, altY - 10 * yaziKat);
 
-        const bayrakSolX = 264;
         sagBayraklar.forEach(b => {
           const dash = b.kesikli ? `stroke-dasharray="4,2.8"` : "";
           const kirilmaX = bayrakSolX - 7;
@@ -1733,150 +2183,272 @@
           } else {
             parcalar.push(`<line x1="${b.basX.toFixed(1)}" y1="${b.yGercek.toFixed(1)}" x2="${bayrakSolX}" y2="${b.yEtiket.toFixed(1)}" stroke="${b.cizgiRenk}" stroke-width="1.5" ${dash} />`);
           }
-          const kutuGen = Math.min(72, Math.max(48, Math.round(b.metin.length * 5.5 + 11)));
-          parcalar.push(`<rect x="${bayrakSolX}" y="${(b.yEtiket - 8.2).toFixed(1)}" width="${kutuGen}" height="16.4" rx="4.5" fill="${b.bgRenk}" stroke="${b.kenarRenk}" stroke-width="1.1" />`);
-          parcalar.push(`<text x="${(bayrakSolX + kutuGen / 2).toFixed(1)}" y="${(b.yEtiket + 3.3).toFixed(1)}" text-anchor="middle" font-size="9.3" font-weight="800" fill="${b.yaziRenk}">${htmlGuvenliYap(b.metin)}</text>`);
+          const kutuGen = Math.min(maksSagBayrakGen, Math.max(Math.round(48 * yaziKat), Math.round(b.metin.length * 5.5 * yaziKat + 11)));
+          parcalar.push(`<rect x="${bayrakSolX}" y="${(b.yEtiket - bayrakKutuBoy / 2).toFixed(1)}" width="${kutuGen}" height="${bayrakKutuBoy.toFixed(1)}" rx="4.5" fill="${b.bgRenk}" stroke="${b.kenarRenk}" stroke-width="1.1" />`);
+          parcalar.push(`<text x="${(bayrakSolX + kutuGen / 2).toFixed(1)}" y="${(b.yEtiket + 3.3 * yaziKat).toFixed(1)}" text-anchor="middle" font-size="${bayrakFont}" font-weight="800" fill="${b.yaziRenk}">${htmlGuvenliYap(b.metin)}</text>`);
         });
       }
 
       const svgTam = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Birleşik Yapı ve OB Haritası">${parcalar.join("")}</svg>`;
+      const miniSonuc = panoramikMiniSvgUret(p, guncelFiyat, d15Liste, r15Liste, ob60, yaziKat, W, solX, sagX, maksSagBayrakGen, bayrakSolX);
+      const sonKaleVarMi = Boolean((ob60.d60 && ob60.d60.sonKaleMi) || (ob60.r60 && ob60.r60.sonKaleMi));
       return {
         svg: svgTam,
-        gercekZikzakMi: zzVeri.gercekMi,
-        ustDuvarVarMi: Boolean(ob60.d60 || ob60.r60)
+        mini: miniSonuc,
+        sonKaleVarMi: sonKaleVarMi,
+        tamVeriVar: true
       };
     }
 
     function haritaIceriginiCiz(kartKaydi) {
       if (!kartKaydi) return;
       const p = kartKaydi.veri || {};
-      const ad = kartKaydi.ad || "";
+      const ad = kartKaydi.ad || "ONS";
       const kategori = kartKaydi.kategori;
       const etiket = String(p.etiket || "");
 
       const baslikEl = document.getElementById("haritaBaslik");
-      const lejantEl = document.getElementById("haritaLejant");
       const svgAlaniEl = document.getElementById("haritaSvgAlani");
+      const miniBolumEl = document.getElementById("haritaMiniBolum");
+      const miniBaslikEl = document.getElementById("haritaMiniBaslik");
+      const miniKonumEl = document.getElementById("haritaMiniKonum");
+      const miniSvgEl = document.getElementById("haritaMiniSvgAlani");
       const altNotEl = document.getElementById("haritaAltNot");
+
+      const sonuc = birlesikHaritaSvgUret(kartKaydi);
 
       if (kategori === "acik") {
         const yon = /SHORT/i.test(etiket) ? "SHORT" : "LONG";
         baslikEl.textContent = `${ad} (${yon}) — Yapı, OB & Pozisyon Haritası`;
-        lejantEl.className = "harita-lejant harita-lejant-acik";
-        lejantEl.innerHTML = `
-          <span>■ Bant: 15dk OB | - - Kesikli: 60dk OB</span>
-          <span style="color:#b45309">Sağ Bayraklar: Giriş / SL / TP</span>
-        `;
       } else if (kategori === "re") {
         const reYon = /RE-SHORT/i.test(etiket) ? "RE-SHORT" : "RE-LONG";
         baslikEl.textContent = `${ad} (${reYon}) — Yapı, OB & RE Haritası`;
-        lejantEl.className = "harita-lejant harita-lejant-re";
-        lejantEl.innerHTML = `
-          <span>■ Bant: 15dk OB | - - Kesikli: 60dk OB</span>
-          <span style="color:#3730a3">Sağ Bayrak: RE Giriş</span>
-        `;
       } else {
-        baslikEl.textContent = `${ad} — Birleşik Yapı & OB Haritası (15dk + 60dk)`;
-        lejantEl.className = "harita-lejant harita-lejant-sabit";
-        lejantEl.innerHTML = `
-          <span>■ Renkli Bant: 15dk OB (Hacim %'li)</span>
-          <span style="color:#991b1b">- - Kalın Kesikli Hat: 60dk Ana Duvar</span>
-        `;
+        baslikEl.textContent = sonuc.sonKaleVarMi
+          ? `${ad} — Yapı & OB Haritası (15dk + 60dk + 1G)`
+          : `${ad} — Yapı & OB Haritası (15dk + 60dk)`;
       }
 
-      const sonuc = birlesikHaritaSvgUret(kartKaydi);
       svgAlaniEl.innerHTML = sonuc.svg;
 
-      if (sonuc.gercekZikzakMi) {
-        altNotEl.textContent = "İlk noktadan inen dikey iz düşümü ve alt eksen çentiği, zikzağın kaç gün/saat önce başladığını dinamik gösterir (maks. 12 nokta).";
-      } else {
-        altNotEl.textContent = "Mevcut 15dk OB ve pozisyon seviyeleri gösteriliyor. Tam 12 noktalı zikzak ve 60dk duvarları Apps Script doGet güncellendiğinde otomatik aktifleşir.";
+      if (miniBolumEl && sonuc.mini) {
+        if (sonuc.tamVeriVar === false) {
+          miniBolumEl.style.display = "none";
+        } else {
+          miniBolumEl.style.display = "flex";
+          if (miniBaslikEl) miniBaslikEl.textContent = sonuc.mini.baslikMetin || "3 Aylık Konum (60dk)";
+          if (miniKonumEl) miniKonumEl.textContent = sonuc.mini.konumMetin || "";
+          if (miniSvgEl) miniSvgEl.innerHTML = sonuc.mini.html || "";
+        }
+      }
+
+      if (altNotEl) {
+        altNotEl.textContent = "Üst: Yakın Plan (15dk+60dk OB) · Alt: 3 Aylık Konum (OB Doğum Noktalı)";
       }
     }
 
     // =========================================================================
-    // HABER ÖZETİ / ÖZET STRATEJİ ÇEKMECESİ (BİST 30 & ONS SEKMELERİ KALDIRILDI)
+    // AKILLI ÖZET SÜZGECİ: BİST & POZİSYONLARI ELER, ONS -> KÜRESEL -> TR DİZER
     // =========================================================================
-    function ozetMetniniBicimlendir(hamMetin, ozetHamZaman) {
-      if (!hamMetin) return `<div class="ozet-bilgi-mesaj">Özet metni bulunamadı.</div>`;
+    const BIST_HISSE_DESEN = /\b(THYAO|TOASO|TUPRS|ASELS|ASTOR|GARAN|AKBNK|YKBNK|ISCTR|KCHOL|SAHOL|BIMAS|EREGL|SISE|TCELL|TTKOM|FROTO|PGSUS|EKGYO|SASA|MGROS|ENKAI|PETKM|KONTR|KOZAL|KRDMD|DOAS|GUBRF|CIMSA|ULKER|TAVHL|ALARK|AEFES|HEKTS|BRKVY|TUCLK|XBANK|XU030|XU100)\b/i;
+
+    function bolumKategorisiBelirle(baslikMetni) {
+      const b = String(baslikMetni || "").toUpperCase();
+      if (/^ÖZET\s*STRATEJ/.test(b)) return { kod: "UST_ATLA", sira: 0 };
+      if (/B[İI]ST|XU030|XU100|SEKT[ÖO]R|H[İI]SSE|A[ÇC]IK\s*POZ|POZ[İI]SYON/.test(b)) {
+        return { kod: "ELE", sira: 99 };
+      }
+      if (/ONS|ALTIN|G[ÜU]M[ÜU][ŞS]|XAU/.test(b)) {
+        return { kod: "ONS", sira: 1, baslik: "ONS ALTIN VE GÜMÜŞ" };
+      }
+      if (/YEN[İI]\s*GEL[İI][ŞS]ME/.test(b)) {
+        return { kod: "YENI", sira: 4, baslik: "YENİ GELİŞMELER" };
+      }
+      if (/\bTR\b|T[ÜU]RK[İI]YE|\bKUR\b|FA[İI]Z|TCMB|ENFLASYON|B[ÜU]T[ÇC]E/.test(b) && !/K[ÜU]RESEL/.test(b)) {
+        return { kod: "TR", sira: 3, baslik: "TR KUR, FAİZ VE EKONOMİ" };
+      }
+      if (/K[ÜU]RESEL|ABD|WALL\s*STREET|FED|MAKRO|ENERJ[İI]|PETROL|EMT[İI]A|AVRUPA/.test(b)) {
+        return { kod: "KURESEL", sira: 2, baslik: baslikMetni.replace(/:$/, "") };
+      }
+      return { kod: "DIGER", sira: 3, baslik: baslikMetni.replace(/:$/, "") };
+    }
+
+    function cumleBistOdakliMi(cumle, kategoriKod) {
+      const c = String(cumle || "").trim();
+      if (!c) return true;
+      // ONS / Küresel / Makro cümlelerini koru, yalnızca saf BIST/Hisse/Pozisyon/Yerel adli cümleleri çıkar
+      const altinVeyaMakroVar = /ons\s*alt[ıi]n|gram\s*alt[ıi]n|g[üu]m[üu][şs]|brent|petrol|h[üu]rm[üu]z|opec|dxy|fed|wall\s*street|nasdaq|s&p|usd\/try|eur\/try|dolar\/tl|tcmb|enflasyon|t[üu]fe|faiz\s*indirim|b[üu]t[çc]e|imf/i.test(c);
+      if (/\b(short|long|a[çc][ıi]k)\s+pozisyonumuz/i.test(c)) return true;
+      if (BIST_HISSE_DESEN.test(c) && !altinVeyaMakroVar) return true;
+      if (/B[İI]ST\s*100|B[İI]ST\s*30|V[İI]OP\s+vade|karanl[ıi]k\s*odada/i.test(c) && !altinVeyaMakroVar) return true;
+      if (kategoriKod === "YENI" && !altinVeyaMakroVar) {
+        if (/yat[ıi]r[ıi]m\s*fonuna\s*yeniden|idari\s*para\s*cezas[ıi]|belediyesi\s*soru[şs]turmas[ıi]|yedig[öo]ller/i.test(c)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function maddeMetnini Suz(hamGovde, kategoriKod) {
+      let s = String(hamGovde || "").trim();
+      if (!s) return null;
+
+      // Başlığın kendisi doğrudan BIST / Hisse / Pozisyon ise maddeyi tamamen ele
+      const ikiNoktaIdx = s.indexOf(":");
+      let baslikKisim = "";
+      let kalanKisim = s;
+      if (ikiNoktaIdx > 2 && ikiNoktaIdx <= 95) {
+        baslikKisim = s.substring(0, ikiNoktaIdx).trim();
+        kalanKisim  = s.substring(ikiNoktaIdx + 1).trim();
+        if (BIST_HISSE_DESEN.test(baslikKisim) || /A[çc][ıi]k\s*(Short|Long)|Pozisyon|Savunma\s*Sanayii|Bankac[ıi]l[ıi]k/i.test(baslikKisim)) {
+          return null;
+        }
+      }
+
+      // Noktalı virgül veya tire sonrası eklenen hisse/pozisyon kuyruklarını kırp (Örn: "; TUPRS lehine, THYAO aleyhine")
+      kalanKisim = kalanKisim.replace(/\s*[;—–-]\s*[^.!?]*\b(THYAO|TOASO|TUPRS|ASELS|ASTOR|GARAN|AKBNK|YKBNK|ISCTR|KCHOL|SAHOL|BIMAS|EREGL|PGSUS|EKGYO|pozisyonumuz)\b[^.!?]*(?=[.!?]|$)/gi, "");
+      kalanKisim = kalanKisim.replace(/\([^)]*\b(THYAO|TOASO|TUPRS|ASELS|GARAN|AKBNK|YKBNK|BRKVY|TUCLK|pozisyonumuz)\b[^)]*\)/gi, "");
+
+      // Cümle bazlı kontrol: Saf BIST/fon/konkordato cümlelerini ayıkla
+      const cumleler = kalanKisim.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [kalanKisim];
+      const temizCumleler = cumleler
+        .map(c => c.trim())
+        .filter(c => c && !cumleBistOdakliMi(c, kategoriKod));
+
+      if (temizCumleler.length === 0) return null;
+
+      let birlesikKalan = temizCumleler.join(" ").replace(/\s{2,}/g, " ").trim();
+      if (!birlesikKalan) return null;
+
+      // Başlıkta BIST/SPK fon ifadesi varsa başlığı sadeleştir
+      if (baslikKisim) {
+        baslikKisim = baslikKisim
+          .replace(/SPK['’]?dan\s+26\s+Yat[ıi]r[ıi]m\s+Fonuna\s+Yeniden\s+[İI][şs]lem\s+[İI]zni,?\s*/i, "")
+          .replace(/,?\s*SPK\s+Cezas[ıi]/i, "")
+          .replace(/,?\s*Reel\s+Sekt[öo]r\s+ve\s+Denetim/i, "")
+          .trim();
+      }
+
+      return {
+        baslik: baslikKisim,
+        metin: birlesikKalan
+      };
+    }
+
+    function haberOzetiniAyristirVeSuz(hamMetin) {
+      if (!hamMetin) return { onsMaddeler: [], bolumler: [] };
       const satirlar = String(hamMetin).split("\n");
-      const hamBaslikIndeksleri = [];
-      const temizSatirlar = [];
+      const bolumler = [];
+      let aktifBolum = null;
 
       for (const hamSatir of satirlar) {
         const s = hamSatir.trim();
         if (!s) continue;
-        const yildizsiz = s.replace(/\*/g, "").trim();
-        const buyukBaslikMi = (/^[A-ZÇĞİÖŞÜ0-9\s/()\-]{4,55}:?$/.test(yildizsiz) && !yildizsiz.startsWith("-"));
-        const temizMetin = buyukBaslikMi ? yildizsiz : s;
-        if (buyukBaslikMi) hamBaslikIndeksleri.push(temizSatirlar.length);
-        temizSatirlar.push({ metin: temizMetin, baslikMi: buyukBaslikMi });
-      }
+        if (/^\[\[MAIL_KARARI\s*:/i.test(s) || /^CANLI\s+P[İI]YASA/i.test(s) || /^Tetikleyen\s+Kaynak/i.test(s)) continue;
 
-      // Öncelikle "ÖZET STRATEJİ" satırını, yoksa ilk büyük bölüm başlığını bul
-      let hedefSureSatirIdx = -1;
-      for (const idx of hamBaslikIndeksleri) {
-        if (/ÖZET\s*STRATEJ/i.test(temizSatirlar[idx].metin)) {
-          hedefSureSatirIdx = idx;
-          break;
+        const yildizsiz = s.replace(/\*/g, "").trim();
+        const buyukBaslikMi = (/^[A-ZÇĞİÖŞÜ0-9\s/(),.&\-]{4,75}:?$/.test(yildizsiz) && !yildizsiz.startsWith("-"));
+
+        if (buyukBaslikMi) {
+          const kat = bolumKategorisiBelirle(yildizsiz);
+          if (kat.kod === "UST_ATLA") continue;
+          aktifBolum = {
+            kod: kat.kod,
+            sira: kat.sira,
+            baslik: kat.baslik || yildizsiz.replace(/:$/, ""),
+            ogeler: []
+          };
+          bolumler.push(aktifBolum);
+          continue;
+        }
+
+        if (!aktifBolum) {
+          aktifBolum = { kod: "ONS", sira: 1, baslik: "ONS ALTIN VE GÜMÜŞ", ogeler: [] };
+          bolumler.push(aktifBolum);
+        }
+
+        if (aktifBolum.kod === "ELE") continue;
+
+        const maddeMi = /^[\-•*]\s+/.test(s);
+        const govde = maddeMi ? s.replace(/^[\-•*]\s+/, "") : s;
+        const temizOge = maddeMetniniSuz(govde, aktifBolum.kod);
+        if (temizOge) {
+          aktifBolum.ogeler.push({ maddeMi: maddeMi, baslik: temizOge.baslik, metin: temizOge.metin });
         }
       }
-      if (hedefSureSatirIdx === -1 && hamBaslikIndeksleri.length > 0) {
-        hedefSureSatirIdx = hamBaslikIndeksleri[0];
-      }
 
+      const doluBolumler = bolumler
+        .filter(b => b.kod !== "ELE" && b.ogeler.length > 0)
+        .sort((a, b) => a.sira - b.sira);
+
+      const onsBolumu = doluBolumler.find(b => b.kod === "ONS");
+      return {
+        onsMaddeler: onsBolumu ? onsBolumu.ogeler : [],
+        bolumler: doluBolumler
+      };
+    }
+
+    function ogeHtmlUret(oge) {
+      if (oge.maddeMi) {
+        if (oge.baslik) {
+          return `<div class="ozet-madde"><span class="ozet-madde-vurgu">${htmlGuvenliYap(oge.baslik + ":")}</span> ${htmlGuvenliYap(oge.metin)}</div>`;
+        }
+        return `<div class="ozet-madde">• ${htmlGuvenliYap(oge.metin)}</div>`;
+      }
+      if (oge.baslik) {
+        return `<div class="ozet-paragraf"><span class="ozet-madde-vurgu">${htmlGuvenliYap(oge.baslik + ":")}</span> ${htmlGuvenliYap(oge.metin)}</div>`;
+      }
+      return `<div class="ozet-paragraf">${htmlGuvenliYap(oge.metin)}</div>`;
+    }
+
+    function ozetIcerigiCiz() {
+      const govdeEl = document.getElementById("ozetGovde");
+      const onKapsulEl = document.getElementById("onSayfaOnsOzet");
+      const onListeEl = document.getElementById("onSayfaOnsListe");
+      const onSureEl = document.getElementById("onSayfaOnsSure");
+      if (!sonCekilenPaket) return;
+
+      const ozetHamZaman = sonCekilenPaket.zaman || "";
       const sureMetin = ozetHamZaman ? gecenSureMetni(ozetHamZaman) : "";
-      let html = "";
+      const ayristirilan = haberOzetiniAyristirVeSuz(sonCekilenPaket.icerik || "");
 
-      // Eğer metinde hiç büyük başlık yoksa en üste ÖZET STRATEJİ şeridi koy
-      if (hedefSureSatirIdx === -1 && ozetHamZaman) {
-        html += `
-          <div class="ozet-bolum-baslik ozet-bolum-baslik-esnek">
-            <span>ÖZET STRATEJİ</span>
-            <span class="ozet-strateji-sure" data-zaman="${htmlGuvenliYap(ozetHamZaman)}" data-onek="">${sureMetin}</span>
-          </div>
-        `;
+      // 1) Ön sayfada grafiklerin hemen altında ONS Altın & Gümüş maddelerini doğrudan göster
+      if (onKapsulEl && onListeEl) {
+        if (ayristirilan.onsMaddeler.length > 0) {
+          onListeEl.innerHTML = ayristirilan.onsMaddeler.map(ogeHtmlUret).join("");
+          if (onSureEl) {
+            onSureEl.setAttribute("data-zaman", ozetHamZaman);
+            onSureEl.setAttribute("data-onek", "");
+            onSureEl.textContent = sureMetin;
+          }
+          onKapsulEl.classList.remove("gizli");
+        } else {
+          onKapsulEl.classList.add("gizli");
+        }
       }
 
-      for (let i = 0; i < temizSatirlar.length; i++) {
-        const s = temizSatirlar[i].metin;
-        if (temizSatirlar[i].baslikMi) {
-          const baslikTemiz = htmlGuvenliYap(s.replace(/:$/, ""));
-          if (i === hedefSureSatirIdx && ozetHamZaman) {
-            html += `
+      // 2) Çekmecede ONS -> Küresel -> TR -> Yeni Gelişmeler sırasıyla BIST'siz temiz akışı çiz
+      if (ayristirilan.bolumler.length === 0) {
+        govdeEl.innerHTML = `<div class="ozet-bilgi-mesaj">Güncel özet metni bulunamadı.</div>`;
+      } else {
+        let cekmeceHtml = "";
+        ayristirilan.bolumler.forEach((bolum, idx) => {
+          const baslikTemiz = htmlGuvenliYap(bolum.baslik);
+          if (idx === 0 && ozetHamZaman) {
+            cekmeceHtml += `
               <div class="ozet-bolum-baslik ozet-bolum-baslik-esnek">
                 <span>${baslikTemiz}</span>
                 <span class="ozet-strateji-sure" data-zaman="${htmlGuvenliYap(ozetHamZaman)}" data-onek="">${sureMetin}</span>
               </div>
             `;
           } else {
-            html += `<div class="ozet-bolum-baslik">${baslikTemiz}</div>`;
+            cekmeceHtml += `<div class="ozet-bolum-baslik">${baslikTemiz}</div>`;
           }
-          continue;
-        }
-
-        if (/^[\-•*]\s+/.test(s)) {
-          const govde = s.replace(/^[\-•*]\s+/, "");
-          const ikiNoktaIdx = govde.indexOf(":");
-          if (ikiNoktaIdx > 2 && ikiNoktaIdx <= 95) {
-            const basVurgu = htmlGuvenliYap(govde.substring(0, ikiNoktaIdx + 1));
-            const kalanMetin = htmlGuvenliYap(govde.substring(ikiNoktaIdx + 1).trim());
-            html += `<div class="ozet-madde"><span class="ozet-madde-vurgu">${basVurgu}</span> ${kalanMetin}</div>`;
-          } else {
-            html += `<div class="ozet-madde">• ${htmlGuvenliYap(govde)}</div>`;
-          }
-          continue;
-        }
-
-        html += `<div class="ozet-paragraf">${htmlGuvenliYap(s)}</div>`;
+          cekmeceHtml += bolum.ogeler.map(ogeHtmlUret).join("");
+        });
+        govdeEl.innerHTML = cekmeceHtml;
       }
-      return html;
-    }
 
-    function ozetIcerigiCiz() {
-      const govdeEl = document.getElementById("ozetGovde");
-      if (!sonCekilenPaket) return;
-      govdeEl.innerHTML = ozetMetniniBicimlendir(sonCekilenPaket.icerik, sonCekilenPaket.zaman || "");
       altBarEtiketiniGuncelle();
     }
 
@@ -1940,28 +2512,29 @@
 
       let altBasY = null;
       altBar.addEventListener("touchstart", (e) => {
-        altBasY = e.touches[0].clientY;
+        altBasY = e.touches.length === 1 ? e.touches[0].clientY : null;
       }, { passive: true });
 
       altBar.addEventListener("touchend", (e) => {
-        if (altBasY === null) return;
+        if (altBasY === null || e.touches.length > 0) { altBasY = null; return; }
         const bitisY = e.changedTouches[0].clientY;
-        if (altBasY - bitisY > 22) {
-          ozetCekmeceAc();
-        }
+        if (altBasY - bitisY > 22) ozetCekmeceAc();
         altBasY = null;
       }, { passive: true });
 
       let ustBasY = null;
       let sonFarkY = 0;
       cekmeceUst.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) { ustBasY = null; return; }
         ustBasY = e.touches[0].clientY;
         sonFarkY = 0;
         cekmece.style.transition = "none";
       }, { passive: true });
 
       cekmeceUst.addEventListener("touchmove", (e) => {
-        if (ustBasY === null) return;
+        if (ustBasY === null || e.touches.length !== 1) {
+          ustBasY = null; sonFarkY = 0; cekmece.style.transform = ""; return;
+        }
         const fark = e.touches[0].clientY - ustBasY;
         if (fark > 0) {
           sonFarkY = fark;
@@ -1971,35 +2544,34 @@
 
       cekmeceUst.addEventListener("touchend", () => {
         cekmece.style.transition = "";
-        if (sonFarkY > 75) {
-          ozetCekmeceKapat();
-        } else {
-          cekmece.style.transform = "";
-        }
+        if (sonFarkY > 75) ozetCekmeceKapat();
+        else cekmece.style.transform = "";
         ustBasY = null;
         sonFarkY = 0;
       }, { passive: true });
 
       let govdeBasY = null;
       cekmeceGovde.addEventListener("touchstart", (e) => {
-        govdeBasY = cekmeceGovde.scrollTop <= 0 ? e.touches[0].clientY : null;
+        govdeBasY = (e.touches.length === 1 && cekmeceGovde.scrollTop <= 0) ? e.touches[0].clientY : null;
+      }, { passive: true });
+
+      cekmeceGovde.addEventListener("touchmove", (e) => {
+        if (e.touches.length > 1) govdeBasY = null;
       }, { passive: true });
 
       cekmeceGovde.addEventListener("touchend", (e) => {
         if (govdeBasY === null) return;
         const fark = e.changedTouches[0].clientY - govdeBasY;
-        if (cekmeceGovde.scrollTop <= 0 && fark > 95) {
-          ozetCekmeceKapat();
-        }
+        if (cekmeceGovde.scrollTop <= 0 && fark > 95) ozetCekmeceKapat();
         govdeBasY = null;
       }, { passive: true });
     })();
 
     veriyiCek();
-    setTimeout(() => ozetVerisiniCek(false), 1500);
+    setTimeout(() => ozetVerisiniCek(false), 1200);
     setInterval(veriyiCek, YENILEME_SANIYE * 1000);
+    setInterval(() => ozetVerisiniCek(true), YENILEME_SANIYE * 1000);
     setInterval(canliSureEtiketleriniGuncelle, 15000);
   </script>
 </body>
 </html>
-
