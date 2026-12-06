@@ -650,6 +650,27 @@
       color: #0369a1;
       font-weight: 800;
     }
+    .analist-radar-baslik {
+      display: block;
+      margin-bottom: 5px;
+    }
+    .analist-radar-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+    .analist-radar-satir {
+      padding-left: 10px;
+      text-indent: -10px;
+      line-height: 1.42;
+    }
+    .analist-isim {
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .analist-yon-long  { font-weight: 800; color: #15803d; }
+    .analist-yon-short { font-weight: 800; color: #dc2626; }
+    .analist-yon-notr  { font-weight: 800; color: #475569; }
     .ozet-paragraf {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -2482,12 +2503,15 @@
 
     function baslikAyiriciIkiNoktaBul(metin) {
       let parantezDerinlik = 0;
+      let koseliDerinlik = 0;
       const sinir = Math.min(metin.length - 1, 125);
       for (let i = 2; i <= sinir; i++) {
         const ch = metin[i];
         if (ch === "(") parantezDerinlik++;
         else if (ch === ")" && parantezDerinlik > 0) parantezDerinlik--;
-        else if (ch === ":" && parantezDerinlik === 0) {
+        else if (ch === "[") koseliDerinlik++;
+        else if (ch === "]" && koseliDerinlik > 0) koseliDerinlik--;
+        else if (ch === ":" && parantezDerinlik === 0 && koseliDerinlik === 0) {
           const oncekiRakam = i > 0 && /\d/.test(metin[i - 1]);
           const sonrakiRakam = (i + 1 < metin.length) && /\d/.test(metin[i + 1]);
           if (oncekiRakam && sonrakiRakam) continue;
@@ -2535,6 +2559,17 @@
         if (baslikBist && !baslikKorunan) return null;
       }
 
+      // 1B) Analist Radarı kartıysa her bir '|' dilimini ayrı ayrı koru (aradaki '|' ayraçları kaybolmasın)
+      if (baslik && /Analist\s*Radar/i.test(baslik) && icerik.includes("|")) {
+        const parcalar = icerik.split(/\s*\|\s*/).map(p => p.trim()).filter(p => {
+          if (!p) return false;
+          const pozVar = /\b(pozisyonumuz\w*|a[çc][ıi]k\s+(?:short|long)|re-short|re-long)\b/i.test(p);
+          return !pozVar;
+        });
+        if (parcalar.length === 0) return null;
+        return { baslik: baslik, icerik: parcalar.join(" | ") };
+      }
+
       // 2) Ondalık rakamlara (3.652 vb.) dokunmadan cümlelere ayır; pozisyon ve BIST hisse eklerini kırp
       const cumleler = icerik.split(/\.\s+(?=[A-ZÇĞİÖŞÜ"'(])/);
       const temizCumleler = [];
@@ -2574,12 +2609,49 @@
       return { baslik: baslik, icerik: sonIcerik };
     }
 
+    function analistSatiriBicimlendir(parca) {
+      const mOk = String(parca || "").match(/^([^➔→]+?)\s*(➔|→)\s*(.+)$/);
+      if (!mOk) {
+        return `• ${htmlGuvenliYap(parca)}`;
+      }
+      const isim = htmlGuvenliYap(mOk[1].trim());
+      const ok = htmlGuvenliYap(mOk[2]);
+      const sagTaraf = mOk[3].trim();
+      const mDurum = sagTaraf.match(/^(LONG(?:\s*\/\s*TEMK[İI]NL[İI])?|SHORT(?:\s*\/\s*TEMK[İI]NL[İI])?|TEMK[İI]NL[İI]\s*\/\s*SE[ÇC][İI]C[İI]\s*SHORT|BEKLE-AL|N[ÖO]TR-BEKLE|N[ÖO]TR|BEL[İI]RS[İI]Z|G[ÖO]R[ÜU][ŞS]\s*YOK)(.*)$/i);
+      if (mDurum) {
+        const kodHam = mDurum[1].trim();
+        const kalan = mDurum[2] || "";
+        const ustKod = kodHam.toUpperCase();
+        const yonSinif = (ustKod.includes("LONG") || ustKod.includes("BEKLE-AL"))
+          ? "analist-yon-long"
+          : (ustKod.includes("SHORT") ? "analist-yon-short" : "analist-yon-notr");
+        return `• <span class="analist-isim">${isim}</span> ${ok} <span class="${yonSinif}">${htmlGuvenliYap(kodHam)}</span>${htmlGuvenliYap(kalan)}`;
+      }
+      return `• <span class="analist-isim">${isim}</span> ${ok} ${htmlGuvenliYap(sagTaraf)}`;
+    }
+
+    function analistRadariKartHtmlUret(baslikHam, icerikHam) {
+      const baslikTemiz = String(baslikHam || "").replace(/:$/, "").trim();
+      const hamMetin = String(icerikHam || "").trim();
+      if (!/Analist\s*Radar/i.test(baslikTemiz) || !hamMetin.includes("|")) {
+        return null;
+      }
+      const parcalar = hamMetin.split(/\s*\|\s*/).map(x => x.trim()).filter(Boolean);
+      if (parcalar.length < 2) return null;
+      const satirlarHtml = parcalar
+        .map(p => `<div class="analist-radar-satir">${analistSatiriBicimlendir(p)}</div>`)
+        .join("");
+      return `<div class="ozet-madde"><span class="ozet-madde-vurgu analist-radar-baslik">${htmlGuvenliYap(baslikTemiz + ":")}</span><div class="analist-radar-liste">${satirlarHtml}</div></div>`;
+    }
+
     function maddeHtmlUret(mObj) {
       if (!mObj) return "";
       if (mObj.paragrafMi) {
         return `<div class="ozet-paragraf">${htmlGuvenliYap(mObj.icerik)}</div>`;
       }
       if (mObj.baslik) {
+        const radarKart = analistRadariKartHtmlUret(mObj.baslik, mObj.icerik);
+        if (radarKart) return radarKart;
         return `<div class="ozet-madde"><span class="ozet-madde-vurgu">${htmlGuvenliYap(mObj.baslik + ":")}</span> ${htmlGuvenliYap(mObj.icerik)}</div>`;
       }
       return `<div class="ozet-madde">• ${htmlGuvenliYap(mObj.icerik)}</div>`;
@@ -2594,7 +2666,7 @@
       for (let i = 0; i < satirlar.length; i++) {
         const s = satirlar[i].trim();
         if (!s) continue;
-        if (/^(\[\[MAIL_KARARI|CANLI\s+P[İI]YASA|Tetikleyen\s+Kaynak\s*:)/i.test(s)) continue;
+        if (/^(\[\[MAIL_KARARI|CANLI\s+P[İI]YASA|Tetikleyen\s+Kaynak\s*:|(?:📅\s*)?Son\s*(?:Kontrol|G[üu]ncelleme)\s*:)/i.test(s)) continue;
 
         const yildizsiz = s.replace(/\*/g, "").trim();
         const buyukBaslikMi = (/^[A-ZÇĞİÖŞÜ0-9\s/(),.&\-]{4,70}:?$/.test(yildizsiz) && !yildizsiz.startsWith("-"));
@@ -2852,4 +2924,5 @@
   </script>
 </body>
 </html>
+
 
