@@ -445,6 +445,27 @@
       color: #334155;
       line-height: 1.3;
     }
+    .viop-makas-satir {
+      margin-top: 3.5px;
+      font-size: 12.3px;
+      font-weight: 750;
+      color: #334155;
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      border-radius: 5px;
+      padding: 3px 7.5px;
+      line-height: 1.32;
+    }
+    .viop-makas-satir.makas-pahali {
+      background: #fff7ed;
+      border-left-color: #ea580c;
+      color: #9a3412;
+    }
+    .viop-makas-satir.makas-iskontolu {
+      background: #eff6ff;
+      border-left-color: #2563eb;
+      color: #1e40af;
+    }
 
     /* ======================================================================
        ALTTAN YUKARI KAYDIRMALI GÜNDEM & HABER ÖZETİ ÇEKMECESİ
@@ -708,6 +729,7 @@
     body.kart-kademe-1 .ons-on-ozet-zaman { font-size: 12.8px; }
     body.kart-kademe-1 .ons-on-ozet-liste { font-size: 17.6px; line-height: 1.58; }
     body.kart-kademe-1 .ons-tumu-gundem-btn { font-size: 13.8px; }
+    body.kart-kademe-1 .viop-makas-satir { font-size: 13.8px; }
 
     body.kart-kademe-2 .kart,
     body.kart-kademe-2 .kart-sabit { padding: 11px 13px; }
@@ -729,6 +751,7 @@
     body.kart-kademe-2 .ons-on-ozet-zaman { font-size: 14px; }
     body.kart-kademe-2 .ons-on-ozet-liste { font-size: 20px; line-height: 1.62; }
     body.kart-kademe-2 .ons-tumu-gundem-btn { font-size: 15px; }
+    body.kart-kademe-2 .viop-makas-satir { font-size: 15.2px; }
   </style>
 </head>
 <body>
@@ -801,7 +824,7 @@
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzNIu6xYJZgXnuMIC8S1_21C80kYLC_onHkiHerMabQ5wbamADo-96EY6UbDIoNGMHzyQ/exec";
-    const YENILEME_SANIYE = 60;
+    const YENILEME_SANIYE = 120;
     const ZIKZAK_PENCERE_MUM = 90;
     const ZIKZAK_MAKS_NOKTA = 12;
     // Ana kullanıcının pozisyonlarını göstermez; ileride ayrı profil bağlanırsa buraya kod yazılabilir
@@ -1263,6 +1286,19 @@
       gomuluHaritaGorunumUygula();
     }
 
+    function viopOnsMakasHtmlUret(kayit, anaVeri) {
+      const vDirekt = (kayit && kayit.viop) ? kayit.viop : ((anaVeri && anaVeri.viopPaket && anaVeri.viopPaket.ons) ? anaVeri.viopPaket.ons : null);
+      if (vDirekt && vDirekt.bayatMi) return "";
+      const ozetMetin = (kayit && kayit.makasOzet) || (vDirekt && vDirekt.ozetSatir) || "";
+      if (!ozetMetin) return "";
+      let ekSinif = "";
+      if (vDirekt && vDirekt.spotAcikMi && vDirekt.kalanGun >= 3) {
+        if (vDirekt.makasDurum === "PAHALI") ekSinif = " makas-pahali";
+        else if (vDirekt.makasDurum === "ISKONTOLU") ekSinif = " makas-iskontolu";
+      }
+      return `<div class="viop-makas-satir${ekSinif}">${htmlGuvenliYap(ozetMetin)}</div>`;
+    }
+
     async function veriyiCek() {
       try {
         const profilEk = PROFIL_KODU ? ("&profil=" + encodeURIComponent(PROFIL_KODU)) : "";
@@ -1305,6 +1341,7 @@
           const onsFiyatEk = onsDolarFiyatAyikla(birlesikPoz.fiyat);
           const rozetHtml = ucluRozetHtmlUret(birlesikPoz);
           const degisimHtml = gunlukDegisimHtmlUret(birlesikPoz.fiyat);
+          const viopMakasHtml = viopOnsMakasHtmlUret(birlesikPoz, veri);
           const icRenk = icDalgaRenkSinifi(birlesikPoz.icDalga);
           const kzObj = kzAyikla(birlesikPoz);
           const cerceve = cerceveBelirle(birlesikPoz.nobetci, kzObj);
@@ -1342,6 +1379,7 @@
                 ${rozetHtml}
               </div>
               ${degisimHtml}
+              ${viopMakasHtml}
               <div class="ic-dalga-satir ${icRenk}">${htmlGuvenliYap(birlesikPoz.icDalga || "-")}</div>
               ${pusuSatir}
             `;
@@ -1360,6 +1398,7 @@
                 </div>
               </div>
               ${degisimHtml}
+              ${viopMakasHtml}
               <div class="ic-dalga-satir ${icRenk}">${htmlGuvenliYap(birlesikPoz.icDalga || "-")}</div>
               <div class="alt-bilgi-satir ${nobetciRenk}">${htmlGuvenliYap(temizNobetci || birlesikPoz.pusu || "")}</div>
             `;
@@ -1376,9 +1415,14 @@
           const onsFiyatEk = onsDolarFiyatAyikla(onsGosterge.fiyat);
           const rozetHtml = ucluRozetHtmlUret(onsGosterge);
           const degisimHtml = gunlukDegisimHtmlUret(onsGosterge.fiyat);
+          const viopMakasHtml = viopOnsMakasHtmlUret(onsGosterge, veri);
           const icRenk = icDalgaRenkSinifi(onsGosterge.icDalga);
-          const pusuGoster = (onsGosterge.pusu && onsGosterge.pusu !== "Nötr" && onsGosterge.pusu !== "-")
-            ? `<div class="alt-bilgi-satir">${htmlGuvenliYap(onsGosterge.pusu)}</div>`
+          const hamAnaSinyal = String(onsGosterge.pusu || "").trim();
+          const anaSinyalRenk = /^🟢\s*AL\b/i.test(hamAnaSinyal) ? "renk-yesil"
+                              : /^🔴\s*SAT\b/i.test(hamAnaSinyal) ? "renk-kirmizi"
+                              : hamAnaSinyal.includes("🛡️") ? "renk-sari" : "";
+          const pusuGoster = (/^(🟢\s*AL|🔴\s*SAT|🛡️)/i.test(hamAnaSinyal))
+            ? `<div class="alt-bilgi-satir ${anaSinyalRenk}">${htmlGuvenliYap(hamAnaSinyal)}</div>`
             : "";
 
           const kartHamZaman = onsGosterge.zaman || onsGosterge.sonGuncelleme || veri.onsZaman || veri.zaman || "";
@@ -1403,6 +1447,7 @@
               </div>
             </div>
             ${degisimHtml}
+            ${viopMakasHtml}
             <div class="ic-dalga-satir ${icRenk}">${htmlGuvenliYap(onsGosterge.icDalga || "-")}</div>
             ${pusuGoster}
           `;
@@ -2617,7 +2662,7 @@
       const isim = htmlGuvenliYap(mOk[1].trim());
       const ok = htmlGuvenliYap(mOk[2]);
       const sagTaraf = mOk[3].trim();
-      const mDurum = sagTaraf.match(/^(LONG(?:\s*\/\s*TEMK[İI]NL[İI])?|SHORT(?:\s*\/\s*TEMK[İI]NL[İI])?|TEMK[İI]NL[İI]\s*\/\s*SE[ÇC][İI]C[İI]\s*SHORT|BEKLE-AL|N[ÖO]TR-BEKLE|N[ÖO]TR|BEL[İI]RS[İI]Z|G[ÖO]R[ÜU][ŞS]\s*YOK)(.*)$/i);
+      const mDurum = sagTaraf.match(/^(LONG(?:\s*\/\s*TEMK[İI]NL[İI])?|SHORT(?:\s*\/\s*TEMK[İI]NL[İI])?|TEMK[İI]NL[İI]\s*\/\s*SE[ÇC][İI]C[İI]\s*SHORT|BEKLE-AL|N[ÖO]TR-BEKLE|N[ÖO]TR|BEL[İI]RS[İI]Z|G[ÖO]R[ÜU][ŞS]\s*YOK)\b(.*)$/i);
       if (mDurum) {
         const kodHam = mDurum[1].trim();
         const kalan = mDurum[2] || "";
